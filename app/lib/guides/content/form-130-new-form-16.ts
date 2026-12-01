@@ -1,0 +1,66 @@
+import type { Guide } from '../types'
+
+export const guide: Guide = {
+  slug: 'form-130-new-form-16',
+  cluster: 'tds',
+  title: 'Form 130: The New Form 16 Explained for Employees and Employers',
+  h1: 'Form 130: The New Form 16 Explained for Employees and Employers',
+  metaTitle: 'Form 130 Explained: The New Form 16 From 2026-27',
+  metaDescription:
+    'Form 130 replaces Form 16 for salary paid from 1 April 2026. Who issues it, when, its three parts, how it differs from Form 16 and what employees should check.',
+  keywords: ['form 130', 'form 130 income tax', 'form 130 vs form 16', 'new form 16', 'form 16 replaced', 'form 130 salary certificate'],
+  excerpt: 'Form 16 is being replaced. What Form 130 is, when you get the first one, and what to check before you file.',
+  datePublished: '2026-12-01',
+  dateModified: '2026-12-01',
+  readMinutes: 5,
+  sections: [
+    { type: 'key-takeaways', items: [
+      'Form 130 is the salary TDS certificate under the Income-tax Rules 2026. It replaces Form 16 for salary paid from 1 April 2026.',
+      'Your Form 16 for FY 2025-26 is unaffected. The first Form 130 is due by 15 June 2027, for tax year 2026-27.',
+      'It is generated through the TRACES portal from your employer\'s quarterly Form 138 statements.',
+      'It has three parts: deductor and TDS details, the salary summary, and a detailed computation.',
+    ] },
+    { type: 'heading', text: 'What is Form 130?', id: 'what-is-form-130' },
+    { type: 'paragraph', text: 'Form 130 is the certificate your employer gives you showing the salary paid and the tax deducted from it in a tax year. It does the job Form 16 did under the 1961 Act, and you use it the same way: to check your TDS credit and to fill your income tax return.' },
+    { type: 'table', head: ['', 'Form 16', 'Form 130'], rows: [
+      ['Law', 'Income-tax Act 1961', 'Income-tax Act 2025 and Rules 2026'],
+      ['Covers salary paid', 'Up to 31 March 2026', 'From 1 April 2026'],
+      ['Year label', 'FY 2025-26, AY 2026-27', 'Tax year 2026-27'],
+      ['Built from', 'Form 24Q', 'Form 138'],
+      ['Structure', 'Part A and Part B', 'Parts A, B and C, with annexures'],
+      ['Issue by', '15 June 2026', '15 June 2027'],
+    ] },
+    { type: 'heading', text: 'What is in each part', id: 'parts' },
+    { type: 'list', items: [
+      'Part A: employer and employee details, PAN and TAN, and the tax deducted and deposited in each quarter.',
+      'Part B: salary paid, exemptions and deductions, and the tax worked out under the regime you chose.',
+      'Part C: a fuller computation, with annexures for salary details and for pension or senior citizen income.',
+    ] },
+    { type: 'paragraph', text: 'If you changed jobs during the year, each employer issues its own Form 130 for the months you worked there. Add them together in your return, because each employer may have given you the full standard deduction and the lower slabs.' },
+    { type: 'heading', text: 'What employees should check', id: 'employee-checks' },
+    { type: 'list', ordered: true, items: [
+      'Your PAN and name are correct. A wrong PAN means the tax credit goes to someone else.',
+      'The quarterly TDS in Part A matches your annual tax statement, Form 168 (the replacement for 26AS).',
+      'The regime shown is the one you chose. Under the new regime most deductions are not allowed.',
+      'Rent, home loan and investment proofs you submitted appear in Part B, if you chose the old regime.',
+      'Salary from a previous employer in the same year is shown, or you add it yourself in the return.',
+    ] },
+    { type: 'heading', text: 'What employers need to change', id: 'employer-changes' },
+    { type: 'list', items: [
+      'Quarterly salary TDS for tax year 2026-27 goes on Form 138, not 24Q. Q3 is due on 31 January 2027.',
+      'Corrections for quarters up to March 2026 still go on 24Q.',
+      'Download Form 130 from TRACES after the Q4 statement is processed, and issue it by 15 June 2027.',
+      'Salary TDS is now under section 392 of the Income-tax Act 2025. Update payroll templates and appointment letters.',
+    ] },
+    { type: 'service-card', serviceSlug: 'form-16-generation', text: 'We file your quarterly Form 138 and generate Form 130 for every employee, signed and shared as password-protected PDFs.' },
+  ],
+  faqs: [
+    { q: 'Is Form 16 discontinued?', a: 'For salary paid from 1 April 2026, yes. Form 130 replaces it. Form 16 for FY 2025-26, issued by 15 June 2026, remains valid and is what you use for your AY 2026-27 return.' },
+    { q: 'When will I get my first Form 130?', a: 'By 15 June 2027, covering salary for tax year 2026-27 (April 2026 to March 2027).' },
+    { q: 'Can I file my return without Form 130?', a: 'Yes. Salary slips, bank credits and your annual tax statement give the same information. Form 130 makes it easier and confirms the TDS your employer deposited.' },
+    { q: 'What is the difference between Form 130 and Form 131?', a: 'Form 130 is for TDS on salary. Form 131 replaces Form 16A for TDS on other payments, such as professional fees, rent or interest.' },
+  ],
+  relatedServiceSlug: 'form-16-generation',
+  relatedGuides: ['tds-guide-for-employers', 'income-tax-act-2025-what-changes', 'itr-filing-guide-ay-2026-27'],
+  relatedCalculators: ['income-tax', 'tds'],
+}

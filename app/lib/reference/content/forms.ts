@@ -213,7 +213,7 @@ export const FORMS: ReferencePage[] = [
       },
       {
         type: 'paragraph',
-        text: 'For FY 2025-26 the full-year picture is complete only after the Q4 TDS returns due on 31 May 2026 are processed. Check 26AS in the second week of June before you start the ITR, and again just before you submit.',
+        text: 'For FY 2025-26 the full-year picture is complete only after the Q4 TDS returns due on 31 May 2026 are processed. Check 26AS in the second week of June before you start the ITR, and again just before you submit. For tax year 2026-27 the statement is Form 168, which replaces 26AS.',
       },
       { type: 'heading', text: 'What each part of Form 26AS lists', id: 'parts' },
       {
@@ -325,7 +325,7 @@ export const FORMS: ReferencePage[] = [
     relatedGuideSlugs: ['itr-filing-guide-ay-2026-27', 'income-tax-notices-explained', 'tds-guide-for-employers'],
     relatedReferenceSlugs: ['form-16', 'ais', '143-1'],
     datePublished: '2026-09-13',
-    dateModified: '2026-11-16',
+    dateModified: '2026-12-01',
   },
 
   {
@@ -430,7 +430,7 @@ export const FORMS: ReferencePage[] = [
       { type: 'heading', text: 'What to do next', id: 'what-to-do-next' },
       {
         type: 'paragraph',
-        text: 'Open TIS in the second week of June, once Q4 TDS returns and SFT filings are in, and walk through each category against your own records: bank statements, broker tax P&L, demat statement, sale deed. Give feedback on anything wrong and note the reference number. Then match the TDS tab with Form 26AS, and file by 31 July 2026 with every AIS line either in the return or explained.',
+        text: 'Open TIS in the second week of June, once Q4 TDS returns and SFT filings are in, and walk through each category against your own records: bank statements, broker tax P&L, demat statement, sale deed. Give feedback on anything wrong and note the reference number. Then match the TDS tab with Form 26AS, and file by the due date (31 July 2027 for tax year 2026-27 without business income) with every AIS line either in the return or explained.',
       },
     ],
     faqs: [
@@ -469,7 +469,7 @@ export const FORMS: ReferencePage[] = [
     relatedGuideSlugs: ['itr-filing-guide-ay-2026-27', 'income-tax-notices-explained', 'capital-gains-tax-guide'],
     relatedReferenceSlugs: ['form-26as', 'form-16', '143-1'],
     datePublished: '2026-09-13',
-    dateModified: '2026-09-13',
+    dateModified: '2026-12-01',
   },
 
   {
@@ -1080,7 +1080,7 @@ export const FORMS: ReferencePage[] = [
       'how to file itr 3 online',
     ],
     summary:
-      'ITR-3 is the return for individuals and HUFs who have income from a business or profession, including F&O and intraday trading, freelancing with books of account, proprietorships and partners receiving remuneration or interest from a firm. It contains every schedule in ITR-2 plus a profit and loss account, balance sheet and the tax audit fields. For AY 2026-27 it was due on 31 August 2026 without audit (a permanent change by Finance Act 2026), and is due on 21 November 2026 where a section 44AB audit applies, after CBDT Circular 07/2026 extended it from 31 October.',
+      'ITR-3 is the return for individuals and HUFs who have income from a business or profession, including F&O and intraday trading, freelancing with books of account, proprietorships and partners receiving remuneration or interest from a firm. It contains every schedule in ITR-2 plus a profit and loss account, balance sheet and the tax audit fields. For AY 2026-27 it was due on 31 August 2026 without audit (a permanent change by Finance Act 2026), and on 21 November 2026 where a section 44AB audit applied, after CBDT Circular 07/2026 extended it from 31 October. Both have passed; a belated return is possible until 31 December 2026.',
     keyFacts: [
       { label: 'Who', value: 'Individuals and HUFs with income from business or profession, including partners of firms and LLPs' },
       { label: 'Also covers', value: 'Everything in ITR-2: salary, house property, capital gains, other sources, foreign assets' },
@@ -1123,7 +1123,7 @@ export const FORMS: ReferencePage[] = [
         ordered: true,
         items: [
           'Prepare the accounts for FY 2025-26: bank statements, sales and purchase registers, broker tax P&L and contract notes, expense bills, fixed asset register with depreciation, and the closing stock.',
-          'Decide whether a tax audit applies under section 44AB. If it does, the audit report in Form 3CB-3CD must be uploaded by a Chartered Accountant by the extended date of 21 October 2026, and the ITR is due 21 November 2026 (both extended by CBDT Circular 07/2026).',
+          'Decide whether a tax audit applies under section 44AB. If it does, the audit report in Form 3CB-3CD must be uploaded by a Chartered Accountant before the return. For AY 2026-27 the extended dates were 21 October 2026 for the report and 21 November 2026 for the ITR (CBDT Circular 07/2026).',
           'On the e-filing portal, start a return for AY 2026-27, choose Individual and ITR-3. The offline utility is easier for large P&L and trade imports.',
           'Fill Part A-GEN with the nature of business codes, books maintained and audit status. Fill Part A-BS and Part A-P&L, or the no-account case section.',
           'Complete Schedule BP with the tax adjustments, Schedule DPM and DOA for depreciation, and the speculative block for intraday. Then fill Schedule S, HP, CG, OS and FA as in ITR-2.',
@@ -1195,7 +1195,7 @@ export const FORMS: ReferencePage[] = [
     relatedGuideSlugs: ['fno-trading-tax-guide', 'which-itr-form-to-file', 'itr-filing-guide-ay-2026-27'],
     relatedReferenceSlugs: ['itr-4', 'itr-2', 'form-10-iea'],
     datePublished: '2026-09-13',
-    dateModified: '2026-11-16',
+    dateModified: '2026-12-01',
   },
 
   {
@@ -1355,7 +1355,7 @@ export const FORMS: ReferencePage[] = [
       'form 10-iea withdrawal',
     ],
     summary:
-      'Form 10-IEA is the declaration under section 115BAC(6) and Rule 21AG that a taxpayer with income from business or profession files to opt out of the default new tax regime and be taxed under the old regime. It must be filed on the e-filing portal by the section 139(1) due date, which for AY 2026-27 is 31 August 2026 for non-audit cases and 21 November 2026 for audit cases after CBDT Circular 07/2026, and its acknowledgement number goes into ITR-3 or ITR-4. Salaried taxpayers without business income do not file it; they choose the regime inside the ITR each year.',
+      'Form 10-IEA is the declaration under section 115BAC(6) and Rule 21AG that a taxpayer with income from business or profession files to opt out of the default new tax regime and be taxed under the old regime. It must be filed on the e-filing portal by the section 139(1) due date, which for AY 2026-27 was 31 August 2026 for non-audit cases and 21 November 2026 for audit cases after CBDT Circular 07/2026 (for tax year 2026-27: 31 August 2027 and 31 October 2027), and its acknowledgement number goes into ITR-3 or ITR-4. Salaried taxpayers without business income do not file it; they choose the regime inside the ITR each year.',
     keyFacts: [
       { label: 'Legal basis', value: 'Section 115BAC(6), Rule 21AG; replaced Form 10-IE from AY 2024-25' },
       { label: 'Who files', value: 'Individuals, HUFs, AOPs, BOIs and artificial juridical persons with business or professional income who want the old regime' },
@@ -1384,9 +1384,9 @@ export const FORMS: ReferencePage[] = [
         head: ['Taxpayer', 'Wants old regime', 'Wants new regime', 'Form 10-IEA'],
         rows: [
           ['Salaried, ITR-1 or ITR-2, no business income', 'Choose in the ITR', 'Default, nothing to do', 'Not required'],
-          ['Freelancer under 44ADA, ITR-4', 'File 10-IEA by 31 August 2026, quote number in ITR', 'Default, nothing to do', 'Required for old regime'],
-          ['Proprietor with books, ITR-3, no audit', 'File 10-IEA by 31 August 2026', 'Default', 'Required for old regime'],
-          ['Proprietor under 44AB audit, ITR-3', 'File 10-IEA by 21 November 2026', 'Default', 'Required for old regime'],
+          ['Freelancer under 44ADA, ITR-4', 'File by the return due date (31 August 2027 for tax year 2026-27), quote number in ITR', 'Default, nothing to do', 'Required for old regime'],
+          ['Proprietor with books, ITR-3, no audit', 'File by 31 August 2027 for tax year 2026-27', 'Default', 'Required for old regime'],
+          ['Proprietor under 44AB audit, ITR-3', 'File by 31 October 2027 for tax year 2026-27', 'Default', 'Required for old regime'],
           ['F&O trader with salary, ITR-3', 'File 10-IEA; trading is business income', 'Default', 'Required for old regime'],
           ['Partner of a firm, ITR-3', 'File 10-IEA; remuneration is business income', 'Default', 'Required for old regime'],
           ['Business filer who opted out earlier and now wants new regime back', 'n/a', 'File 10-IEA choosing withdrawal', 'Required, and this is the one-time switch'],
@@ -1402,7 +1402,7 @@ export const FORMS: ReferencePage[] = [
           'Select AY 2026-27. Confirm that you have income from business or profession, and choose whether you are opting out of the new regime or withdrawing an earlier opt-out.',
           'Fill the basic details, preview, and verify with Aadhaar OTP, EVC through the bank or a digital signature.',
           'Save the acknowledgement number and date. Enter them in the regime section of ITR-3 or ITR-4 and file the return under the old regime.',
-          'Do this by the due date: 31 August 2026, or 21 November 2026 if audited. A form filed after the due date is not valid and the return is processed under the new regime.',
+          'Do this by the return due date: for tax year 2026-27, 31 August 2027, or 31 October 2027 if audited. A form filed after the due date is not valid and the return is processed under the new regime.',
         ],
       },
       {
@@ -1470,6 +1470,6 @@ export const FORMS: ReferencePage[] = [
     relatedGuideSlugs: ['old-vs-new-tax-regime', 'itr-filing-guide-ay-2026-27', 'fno-trading-tax-guide'],
     relatedReferenceSlugs: ['itr-3', 'itr-4', '80c'],
     datePublished: '2026-09-13',
-    dateModified: '2026-11-16',
+    dateModified: '2026-12-01',
   },
 ]

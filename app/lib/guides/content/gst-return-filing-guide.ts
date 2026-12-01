@@ -22,7 +22,7 @@ export const guide: Guide = {
   excerpt:
     'A plain-language map of GST returns for regular, QRMP and composition taxpayers: what to file, the due dates, how IMS and GSTR-2B decide your input tax credit, and what late filing costs.',
   datePublished: '2026-09-06',
-  dateModified: '2026-11-16',
+  dateModified: '2026-12-01',
   readMinutes: 11,
   sections: [
     {
@@ -201,7 +201,7 @@ export const guide: Guide = {
     },
     {
       type: 'paragraph',
-      text: 'Mistakes in GSTR-1 are corrected through the amendment tables (9A, 9B and 9C) in a later GSTR-1, or through GSTR-1A in the same period. Mistakes in GSTR-3B are corrected by adjusting the figures in a subsequent 3B. The outer time limit for amendments, for claiming missed ITC and for issuing credit notes for FY 2025-26 is 30 November 2026 or the date of filing GSTR-9, whichever is earlier.',
+      text: 'Mistakes in GSTR-1 are corrected through the amendment tables (9A, 9B and 9C) in a later GSTR-1, or through GSTR-1A in the same period. Mistakes in GSTR-3B are corrected by adjusting the figures in a subsequent 3B. The outer time limit for amendments, for claiming missed ITC and for issuing credit notes for FY 2025-26 was 30 November 2026 (or the GSTR-9 filing date, if earlier), and it has passed. For FY 2026-27 it is 30 November 2027.',
     },
     {
       type: 'service-card',
@@ -283,7 +283,7 @@ export const guide: Guide = {
     },
     {
       q: 'What is the last date to claim missed ITC for FY 2025-26?',
-      a: '30 November 2026 or the date of filing the annual return, whichever is earlier, under section 16(4). The same date applies to GSTR-1 amendments and credit notes for FY 2025-26.',
+      a: '30 November following the end of the year, or the date of filing the annual return if earlier, under section 16(4). For FY 2025-26 that was 30 November 2026, now passed; for FY 2026-27 it is 30 November 2027. The same date applies to GSTR-1 amendments and credit notes.',
     },
     {
       q: 'What happens if GST returns are not filed for six months?',

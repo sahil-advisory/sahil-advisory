@@ -35,7 +35,7 @@ export default function ExpertsPage() {
         <Container className="py-10 lg:py-16">
           <Breadcrumbs crumbs={[{ name: 'Experts', path: '/experts' }]} />
           <div className="mt-6 grid items-end gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <SectionHeading align="left" eyebrow="The panel" title="Real names." emphasis="Real credentials." desc="Every return, registration and notice reply is prepared and reviewed by a member of this panel. You see who is handling your filing in your portal and can message them directly." />
+            <SectionHeading as="h1" align="left" eyebrow="The panel" title="Real names." emphasis="Real credentials." desc="Every return, registration and notice reply is prepared and reviewed by a member of this panel. You see who is handling your filing in your portal and can message them directly." />
             <dl className="grid grid-cols-3 gap-3">
               {[
                 { k: 'On the panel', v: String(experts.length) },

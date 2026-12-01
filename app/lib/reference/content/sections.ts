@@ -1377,7 +1377,7 @@ export const SECTIONS: ReferencePage[] = [
       },
       {
         type: 'paragraph',
-        text: 'The amount depends on total income. If total income after deductions exceeds ₹5,00,000, the fee is ₹5,000. If it is ₹5,00,000 or below, the fee is ₹1,000. For AY 2026-27 the due date is 31 July 2026 for salaried and other non-business taxpayers, and 31 August 2026 for business or professional income not liable to audit, a permanent change made by Finance Act 2026 rather than an extension. Audit cases have until 21 November 2026 under CBDT Circular 07/2026. A belated return under section 139(4) can be filed until 31 December 2026. The same fee applies whether you file the day after the due date or on 31 December; it does not grow with delay.',
+        text: 'The amount depends on total income. If total income after deductions exceeds ₹5,00,000, the fee is ₹5,000. If it is ₹5,00,000 or below, the fee is ₹1,000. For AY 2026-27 the due date is 31 July 2026 for salaried and other non-business taxpayers, and 31 August 2026 for business or professional income not liable to audit, a permanent change made by Finance Act 2026 rather than an extension. Audit cases had until 21 November 2026 under CBDT Circular 07/2026. A belated return under section 139(4) can be filed until 31 December 2026. The same fee applies whether you file the day after the due date or on 31 December; it does not grow with delay.',
       },
       {
         type: 'paragraph',
@@ -1471,7 +1471,7 @@ export const SECTIONS: ReferencePage[] = [
     relatedGuideSlugs: ['belated-revised-updated-return', 'itr-filing-guide-ay-2026-27', 'fno-trading-tax-guide'],
     relatedReferenceSlugs: ['143-1', 'itr-1', 'form-26as'],
     datePublished: '2026-09-13',
-    dateModified: '2026-11-16',
+    dateModified: '2026-12-01',
   },
   // ---------------------------------------------------------------- 143(1)
   {
@@ -1602,5 +1602,57 @@ export const SECTIONS: ReferencePage[] = [
     relatedReferenceSlugs: ['ais', 'form-26as', '234f'],
     datePublished: '2026-09-13',
     dateModified: '2026-11-16',
+  },
+{
+    kind: 'section',
+    slug: '234b-234c',
+    name: 'Section 234B and 234C',
+    h1: 'Section 234B and 234C Interest: Advance Tax Shortfall Explained With Example',
+    metaTitle: 'Section 234B and 234C Interest: Calculation and Example',
+    metaDescription:
+      'Section 234B charges 1% a month if advance tax is below 90%, and 234C 1% a month for each missed instalment. How both are worked out, with a full example.',
+    keywords: ['section 234b', 'section 234c', '234b and 234c interest', 'interest on late advance tax', '234c interest calculation', '234b interest calculation'],
+    summary:
+      'Section 234B charges simple interest of 1% a month when the advance tax you paid by 31 March is less than 90% of your tax for the year, counted from 1 April until you pay. Section 234C charges 1% a month on the shortfall at each instalment date: for three months on the June, September and December instalments and one month on March. From tax year 2026-27 they are sections 424 and 425 of the Income-tax Act 2025.',
+    keyFacts: [
+      { label: '234B trigger', value: 'Advance tax paid is less than 90% of assessed tax' },
+      { label: '234B interest', value: '1% a month from 1 April until the tax is paid' },
+      { label: '234C instalments', value: '15% by 15 June, 45% by 15 September, 75% by 15 December, 100% by 15 March' },
+      { label: '234C interest', value: '1% a month on each shortfall: 3 months, 3, 3, then 1' },
+      { label: 'Safe harbour', value: 'No 234C if 12% is paid by June and 36% by September' },
+      { label: 'Who is outside it', value: 'Anyone whose tax after TDS is below ₹10,000; resident senior citizens without business income' },
+    ],
+    sections: [
+      { type: 'heading', text: 'How the two sections differ', id: 'how-they-differ' },
+      { type: 'paragraph', text: 'Both charge interest for not paying tax during the year, but they measure different things. Section 234C looks at timing: did you pay enough by each of the four instalment dates? Section 234B looks at the total: did you pay at least 90% by the end of the year? A taxpayer who paid nothing until filing the return usually pays both.' },
+      { type: 'paragraph', text: 'Shortfalls are rounded down to the nearest hundred rupees, and part of a month counts as a full month. Tax deducted at source reduces the tax on which both are computed.' },
+      { type: 'example', title: 'Trader with ₹1,17,000 tax, nothing paid until the return on 20 July 2027', lines: [
+        { label: '234C, June: ₹17,500 × 1% × 3', value: '₹525' },
+        { label: '234C, September: ₹52,600 × 1% × 3', value: '₹1,578' },
+        { label: '234C, December: ₹87,700 × 1% × 3', value: '₹2,631' },
+        { label: '234C, March: ₹1,17,000 × 1% × 1', value: '₹1,170' },
+        { label: 'Total 234C', value: '₹5,904', strong: true },
+        { label: '234B: ₹1,17,000 × 1% × 4 months (April to July)', value: '₹4,680', strong: true },
+        { label: 'Interest in all', value: '₹10,584', strong: true },
+      ] },
+      { type: 'callout', tone: 'info', title: 'Capital gains and windfalls', text: 'Tax on a capital gain, or on dividend, that arises after an instalment date can be paid in the remaining instalments without 234C interest for the earlier ones. Paying it by 31 March also keeps it out of 234B.' },
+      { type: 'tool-card', calculatorSlug: 'advance-tax', text: 'Work out each instalment, and the 234C interest on any you missed.' },
+      { type: 'heading', text: 'What to do next', id: 'next-steps' },
+      { type: 'paragraph', text: 'If you have income without TDS, estimate the year now and pay the instalment due on the next 15th. A late instalment still stops interest from growing. Pay through e-Pay Tax on the e-filing portal, choosing advance tax as the payment type.' },
+    ],
+    faqs: [
+      { q: 'Is 234C interest charged if I pay before 31 March?', a: 'Yes, for the instalments you missed during the year. Paying by 31 March stops 234B, but 234C still applies to each date you fell short.' },
+      { q: 'Do salaried employees pay 234B or 234C?', a: 'Rarely, because TDS covers salary. It applies when other income, such as capital gains, rent or interest, leaves tax of ₹10,000 or more after TDS.' },
+      { q: 'Are senior citizens liable to 234B and 234C?', a: 'A resident senior citizen without business or professional income does not need to pay advance tax, so these sections do not apply to them.' },
+      { q: 'What are the new section numbers?', a: 'From tax year 2026-27, 234B is section 424 and 234C is section 425 of the Income-tax Act 2025. The rates and instalment dates are unchanged.' },
+    ],
+    group: 'Compliance',
+    act2025: { newNumber: 'Sections 424 and 425', status: 'notified' },
+    relatedServiceSlugs: ['itr-capital-gains', 'itr-business'],
+    relatedCalculatorSlugs: ['advance-tax', 'capital-gains'],
+    relatedGuideSlugs: ['capital-gains-tax-guide', 'fno-trading-tax-guide'],
+    relatedReferenceSlugs: ['234f', '44ad'],
+    datePublished: '2026-12-01',
+    dateModified: '2026-12-01',
   },
 ]

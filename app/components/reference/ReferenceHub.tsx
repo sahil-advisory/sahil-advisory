@@ -13,7 +13,7 @@ export default function ReferenceHub({ kind }: { kind: ReferenceKind }) {
     <Container className="py-10 lg:py-16">
       <Breadcrumbs crumbs={[{ name: label.plural, path: hub }]} />
       <div className="mt-6">
-        <SectionHeading align="left" eyebrow={label.plural} title={label.hubTitle} desc={label.hubDesc} />
+        <SectionHeading as="h1" align="left" eyebrow={label.plural} title={label.hubTitle} desc={label.hubDesc} />
       </div>
       <div className="mt-12 space-y-12">
         {groupsOf(kind).map(([group, pages]) => (

@@ -30,7 +30,7 @@ export default function CalculatorsHub() {
       <Container className="py-10 lg:py-16">
         <Breadcrumbs crumbs={[{ name: 'Calculators', path: '/calculators' }]} />
         <div className="mt-6">
-          <SectionHeading align="left" eyebrow="Free tools" title="Tax calculators updated for" emphasis={`FY ${SITE.currentFY}`} desc="Every calculator uses the rules in force for the current year and explains the working underneath. Estimates only; your expert confirms the final numbers." />
+          <SectionHeading as="h1" align="left" eyebrow="Free tools" title="Tax calculators updated for" emphasis={`FY ${SITE.currentFY}`} desc="Every calculator uses the rules in force for the current year and explains the working underneath. Estimates only; your expert confirms the final numbers." />
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CALCULATORS.map((c) => (

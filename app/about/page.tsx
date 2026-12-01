@@ -21,7 +21,7 @@ export default function AboutPage() {
         <Breadcrumbs crumbs={[{ name: 'About', path: '/about' }]} />
         <div className="mt-6 grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div>
-            <SectionHeading align="left" eyebrow="About" title="A tax practice that shows its prices" emphasis="and its people." />
+            <SectionHeading as="h1" align="left" eyebrow="About" title="A tax practice that shows its prices" emphasis="and its people." />
             <div className="prose-tax mt-8 max-w-2xl">
               <p>{SITE.name} started as a Cost and Management Accountant&rsquo;s practice in Chandigarh and Panchkula, filing returns and handling GST for shop owners, salaried families, traders and startups in the Tricity. Most of our work now comes from outside the region, done entirely online.</p>
               <p>We built this platform because the two things clients ask first, what will it cost and who will actually do it, are the two things most tax websites hide. Every service here has a published price. Every order names the professional handling it.</p>

@@ -39,7 +39,7 @@ export default async function ClusterPage({ params }: { params: Promise<Params> 
       />
       <Container className="py-10 lg:py-16">
         <Breadcrumbs crumbs={[{ name: 'Guides', path: '/guides' }, { name: c.name, path }]} />
-        <div className="mt-6"><SectionHeading align="left" eyebrow="Guides" title={c.name} desc={c.description} /></div>
+        <div className="mt-6"><SectionHeading as="h1" align="left" eyebrow="Guides" title={c.name} desc={c.description} /></div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((g) => <GuideCard key={g.slug} guide={g} />)}
         </div>

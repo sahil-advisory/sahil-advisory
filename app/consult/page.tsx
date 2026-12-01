@@ -56,7 +56,7 @@ export default function ConsultPage() {
         <Breadcrumbs crumbs={[{ name: 'Consultation', path: '/consult' }]} />
         <div className="mt-6 grid items-start gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div>
-            <SectionHeading align="left" eyebrow="Consultation" title="Talk to a tax expert" emphasis="before you decide." desc="Regime choice, a notice you do not understand, selling property, starting a company. One call with a qualified professional, then a written summary you can act on." />
+            <SectionHeading as="h1" align="left" eyebrow="Consultation" title="Talk to a tax expert" emphasis="before you decide." desc="Regime choice, a notice you do not understand, selling property, starting a company. One call with a qualified professional, then a written summary you can act on." />
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {[
                 { icon: Video, t: 'Video or phone, your choice' },

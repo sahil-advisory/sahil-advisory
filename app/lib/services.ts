@@ -726,8 +726,8 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'tan-registration', category: 'tds', name: 'TAN Registration', whoFor: 'New deductors',
-    shortDesc: 'Form 49B application and TRACES account setup.',
-    longDesc: 'Apply for a Tax Deduction Account Number and set up your TRACES account so you can file TDS returns and download Form 16.',
+    shortDesc: 'TAN application filed for you and your TRACES account set up, so you can deposit TDS and file quarterly statements.',
+    longDesc: 'Apply for a Tax Deduction Account Number and set up your TRACES account so you can file TDS returns and download TDS certificates (Form 16 for FY 2025-26, Form 130 from tax year 2026-27).',
     unit: 'one_time', mrp: 999, price: 799,
     includes: ['Form 49B filing', 'TRACES registration', 'First-quarter guidance'], documents: ['PAN of entity', 'Address proof'], turnaroundDays: '5 to 7 business days', faqs: [],
     keywords: ['tan registration online'], relatedGuides: ['tds-guide-for-employers'], relatedCalculators: [],

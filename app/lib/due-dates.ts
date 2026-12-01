@@ -86,7 +86,7 @@ export const DEADLINES: Deadline[] = [
     intro: 'GSTR-9 is the annual return consolidating all monthly or quarterly filings for a financial year. It is due on 31 December following the financial year. GSTR-9C, the reconciliation statement, is due on the same date for turnover above ₹5 crore.',
     body: [
       'GSTR-9 for FY 2025-26 is due by 31 December 2026, and the forms have been open on the portal since 8 October 2026. It is optional for taxpayers with aggregate turnover up to ₹2 crore, but filing it voluntarily closes the year cleanly.',
-      'FY 2025-26 is the first year with the new tables. Table 8A now draws on IMS, Table 8H1 captures import ITC taken in the following year, Tables 6A1 and 6H show ITC of earlier years and reclaims, and the rate-wise tables are split at 22 September 2025 because GST rates changed that day. ITC for FY 2025-26 invoices can be claimed up to 30 November 2026 or the date the annual return is filed, whichever is earlier.',
+      'FY 2025-26 is the first year with the new tables. Table 8A now draws on IMS, Table 8H1 captures import ITC taken in the following year, Tables 6A1 and 6H show ITC of earlier years and reclaims, and the rate-wise tables are split at 22 September 2025 because GST rates changed that day. ITC for FY 2025-26 invoices could be claimed only up to 30 November 2026 (or the GSTR-9 filing date, if earlier); credit missed by then cannot be added in GSTR-9.',
       'The return reconciles GSTR-1, GSTR-3B and your books. Differences in turnover or ITC must be explained, and any additional liability paid through DRC-03.',
     ],
     faqs: [
@@ -94,7 +94,7 @@ export const DEADLINES: Deadline[] = [
       { q: 'Who must file GSTR-9C?', a: 'Taxpayers with aggregate turnover above ₹5 crore, self-certified since FY 2020-21.' },
       { q: 'Has the GSTR-9 due date for FY 2025-26 been extended?', a: 'No. As of the verified date on this page, GSTR-9 and GSTR-9C for FY 2025-26 remain due on 31 December 2026. Past years have sometimes seen late extensions, and we update this page the day one is notified.' },
     ],
-    serviceSlug: 'gst-annual-9', category: 'gst', lastVerified: '2026-11-16', sourceUrl: 'https://www.gst.gov.in',
+    serviceSlug: 'gst-annual-9', category: 'gst', lastVerified: '2026-12-01', sourceUrl: 'https://www.gst.gov.in',
     keywords: ['gstr 9 due date', 'gstr 9 due date fy 2025-26', 'gst annual return due date', 'gstr 9c due date'],
   },
   {

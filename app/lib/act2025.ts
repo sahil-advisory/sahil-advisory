@@ -69,6 +69,7 @@ export const ACT_2025_MAP: Act2025Entry[] = [
   { old: '148 and 148A', new: 'Sections 280 and 281', kind: 'section', what: 'Reassessment of income escaping assessment', note: 'Section 280 corresponds to 148 (the notice) and section 281 to 148A (the show-cause procedure before it).', checked: 'act' },
 
   // ── Interest and fees ────────────────────────────────────────────────────
+  { old: '234B', new: 'Section 424', kind: 'section', what: 'Interest when advance tax paid is below 90% of tax', checked: 'act' },
   { old: '234C', new: 'Section 425', kind: 'section', what: 'Interest for deferring advance tax instalments', checked: 'act' },
   { old: '234F', new: 'Section 428', kind: 'section', what: 'Late filing fee of ₹1,000 or ₹5,000', refSlug: '234f', checked: 'act' },
 

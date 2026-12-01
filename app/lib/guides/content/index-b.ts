@@ -11,9 +11,13 @@ import { guide as cmaReport } from './cma-report-bank-loan'
 import { guide as cmaCharges } from './cma-report-charges'
 import { guide as cmaSample } from './cma-report-sample'
 import { guide as workingCapital } from './working-capital-assessment'
+import { guide as form130 } from './form-130-new-form-16'
+import { guide as gstr9 } from './gstr-9-fy-2025-26'
 import { guide as incomeTaxAct2025 } from './income-tax-act-2025-what-changes'
 
 export const GUIDES_B: Guide[] = [
+  gstr9,
+  form130,
   fnoTradingTax,
   gstReturnFiling,
   gstRegistration,

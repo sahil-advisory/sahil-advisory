@@ -27,7 +27,7 @@ export default function ContactPage() {
         <Breadcrumbs crumbs={[{ name: 'Contact', path: '/contact' }]} />
         <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <SectionHeading align="left" eyebrow="Contact" title="Talk to a person," emphasis="not a ticket." desc="Tell us what you need and a tax expert calls back within 2 working hours." />
+            <SectionHeading as="h1" align="left" eyebrow="Contact" title="Talk to a person," emphasis="not a ticket." desc="Tell us what you need and a tax expert calls back within 2 working hours." />
             <ul className="mt-8 space-y-4">
               {items.map((it) => (
                 <li key={it.title} className="flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)]">

@@ -64,7 +64,10 @@ export function SectionHeading({
   desc,
   align = 'center',
   light,
+  as: Tag = 'h2',
 }: {
+  // 'h1' for the page's main heading (hub pages lead with this component).
+  as?: 'h1' | 'h2'
   eyebrow?: string
   title: string
   emphasis?: string
@@ -75,9 +78,9 @@ export function SectionHeading({
   return (
     <div className={`${align === 'center' ? 'mx-auto text-center' : 'text-left'} max-w-2xl`}>
       {eyebrow && <Eyebrow tone={light ? 'light' : 'green'}>{eyebrow}</Eyebrow>}
-      <h2 className={`mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.1] ${light ? 'text-white' : 'text-navy-900'}`}>
+      <Tag className={`mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.1] ${light ? 'text-white' : 'text-navy-900'}`}>
         {title} {emphasis && <span className="text-green-600">{emphasis}</span>}
-      </h2>
+      </Tag>
       {desc && <p className={`mt-4 text-base sm:text-lg leading-relaxed ${light ? 'text-white/70' : 'text-text-2'}`}>{desc}</p>}
     </div>
   )

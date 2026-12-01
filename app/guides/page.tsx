@@ -30,7 +30,7 @@ export default function GuidesHub() {
       <Container className="py-10 lg:py-16">
         <Breadcrumbs crumbs={[{ name: 'Guides', path: '/guides' }]} />
         <div className="mt-6">
-          <SectionHeading align="left" eyebrow="Guides" title="Tax, explained with numbers." emphasis={`Reviewed by ${REVIEWER.name}.`} desc="Every guide uses current-year rules, shows a worked example and links to the calculator and the service that finish the job. Updated whenever the law or a date changes." />
+          <SectionHeading as="h1" align="left" eyebrow="Guides" title="Tax, explained with numbers." emphasis={`Reviewed by ${REVIEWER.name}.`} desc="Every guide uses current-year rules, shows a worked example and links to the calculator and the service that finish the job. Updated whenever the law or a date changes." />
         </div>
         <div className="mt-12 space-y-14">
           {CLUSTERS.map((c) => {

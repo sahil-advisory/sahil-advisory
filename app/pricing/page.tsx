@@ -53,7 +53,7 @@ export default function PricingPage() {
       <Container className="py-10 lg:py-16">
         <Breadcrumbs crumbs={[{ name: 'Pricing', path: '/pricing' }]} />
         <div className="mt-6">
-          <SectionHeading align="left" eyebrow="Pricing" title="Every price we charge," emphasis="on one page." desc="Prices exclude 18% GST. Strikethrough shows the standard price; the launch price is valid until 31 March 2027. Government fees are extra and charged at actuals." />
+          <SectionHeading as="h1" align="left" eyebrow="Pricing" title="Every price we charge," emphasis="on one page." desc="Prices exclude 18% GST. Strikethrough shows the standard price; the launch price is valid until 31 March 2027. Government fees are extra and charged at actuals." />
         </div>
 
         <div className="mt-12 space-y-14">

@@ -42,7 +42,7 @@ export default function DueDatesHub() {
               the table's min-w-[560px] and pushes the whole page sideways on
               phones, even though the table has its own overflow-x container. */}
           <div className="min-w-0">
-            <SectionHeading align="left" eyebrow="Compliance calendar" title="Every tax deadline," emphasis="with a countdown." desc={`Income tax, GST and TDS due dates for FY ${SITE.currentFY} and FY ${SITE.nextTaxYear}, with the late fee for missing each one. Verified against CBDT and CBIC notifications.`} />
+            <SectionHeading as="h1" align="left" eyebrow="Compliance calendar" title="Every tax deadline," emphasis="with a countdown." desc={`Income tax, GST and TDS due dates for FY ${SITE.currentFY} and FY ${SITE.nextTaxYear}, with the late fee for missing each one. Verified against CBDT and CBIC notifications.`} />
             <div className="mt-8 overflow-x-auto rounded-2xl border border-border bg-card shadow-[var(--shadow-card)]">
               <table className="w-full min-w-[560px] text-sm">
                 <thead className="bg-bg-alt text-left text-xs font-bold uppercase tracking-wider text-muted">

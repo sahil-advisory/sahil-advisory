@@ -21,7 +21,7 @@ export const guide: Guide = {
   excerpt:
     'F&O and intraday profits are business income, not capital gains. This guide explains turnover, the 44AD decision, when a tax audit is needed, how losses are set off and how to fill ITR-3 for FY 2025-26.',
   datePublished: '2026-09-06',
-  dateModified: '2026-11-16',
+  dateModified: '2026-12-01',
   readMinutes: 11,
   sections: [
     {
@@ -279,7 +279,7 @@ export const guide: Guide = {
     { type: 'heading', text: 'What to do next', id: 'what-to-do-next' },
     {
       type: 'paragraph',
-      text: 'For AY 2026-27, audit cases can still file by 21 November 2026. Non-audit traders who missed 31 August 2026 can file a belated return until 31 December 2026 with the section 234F fee of ₹5,000 (₹1,000 if total income is up to ₹5 lakh), but the loss carry forward is gone. For tax year 2026-27, keep the tax P&L from every broker you use, budget for the higher STT and compute turnover the ICAI way before deciding on 44AD. If turnover is under ₹10 crore and you have never opted for 44AD, you can file with a loss and no audit. If you are unsure, an expert-assisted trader return gets the turnover, set-off and schedules right the first time, and audit-tier work goes to an empanelled Chartered Accountant.',
+      text: 'For AY 2026-27 the original due dates have passed (31 August 2026 without audit, 21 November 2026 with audit). Traders who missed them can file a belated return until 31 December 2026 with the section 234F fee of ₹5,000 (₹1,000 if total income is up to ₹5 lakh), but the loss carry forward is gone. For tax year 2026-27, keep the tax P&L from every broker you use, budget for the higher STT and compute turnover the ICAI way before deciding on 44AD. If turnover is under ₹10 crore and you have never opted for 44AD, you can file with a loss and no audit. If you are unsure, an expert-assisted trader return gets the turnover, set-off and schedules right the first time, and audit-tier work goes to an empanelled Chartered Accountant.',
     },
   ],
   faqs: [

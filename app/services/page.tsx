@@ -33,7 +33,7 @@ export default function ServicesHub() {
       <Container className="py-10 lg:py-16">
         <Breadcrumbs crumbs={[{ name: 'Services', path: '/services' }]} />
         <div className="mt-6">
-          <SectionHeading align="left" eyebrow="Services" title="Everything we file, register and reply to." emphasis="With the price next to it." desc="Pick a category. Each service page has a plan finder, the documents we need, turnaround and FAQs." />
+          <SectionHeading as="h1" align="left" eyebrow="Services" title="Everything we file, register and reply to." emphasis="With the price next to it." desc="Pick a category. Each service page has a plan finder, the documents we need, turnaround and FAQs." />
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {CATEGORIES.map((c) => {

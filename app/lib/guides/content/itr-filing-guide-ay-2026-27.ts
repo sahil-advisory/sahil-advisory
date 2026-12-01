@@ -22,13 +22,13 @@ export const guide: Guide = {
   excerpt:
     'Everything a first-time or returning filer needs for AY 2026-27: who must file, which form to pick, what documents to keep ready, how to file on the e-filing portal, and what happens after you submit.',
   datePublished: '2026-09-06',
-  dateModified: '2026-11-16',
+  dateModified: '2026-12-01',
   readMinutes: 12,
   sections: [
     {
       type: 'key-takeaways',
       items: [
-        'AY 2026-27 covers income earned between 1 April 2025 and 31 March 2026. The due date for ITR-1, ITR-2 and other non-business returns was 31 July 2026, and for business or professional income not liable to audit 31 August 2026. Audit cases have until 21 November 2026. A belated return is still possible until 31 December 2026 with a late fee.',
+        'AY 2026-27 covers income earned between 1 April 2025 and 31 March 2026. The due date for ITR-1, ITR-2 and other non-business returns was 31 July 2026, and for business or professional income not liable to audit 31 August 2026. Audit cases had until 21 November 2026. A belated return is still possible until 31 December 2026 with a late fee.',
         'The new tax regime is the default. Salary up to ₹12.75 lakh is tax-free under it because of the ₹75,000 standard deduction and the ₹60,000 rebate under section 87A.',
         'You must file if your gross total income exceeds the basic exemption limit, or if you meet any of the mandatory triggers such as foreign assets, TDS above ₹25,000 or foreign travel spending above ₹2 lakh.',
         'Filing is not complete until you e-verify within 30 days. An unverified return is treated as never filed.',
@@ -253,7 +253,7 @@ export const guide: Guide = {
     { type: 'heading', text: 'What to do next', id: 'what-to-do-next' },
     {
       type: 'paragraph',
-      text: 'Download your AIS and Form 16, run the income tax calculator to settle the regime question, then file on the portal or hand it to an expert. If your due date has passed, file a belated return before 31 December 2026 to stop interest from growing. Audit cases still have until 21 November 2026.',
+      text: 'Download your AIS and Form 16, run the income tax calculator to settle the regime question, then file on the portal or hand it to an expert. If your due date has passed, file a belated return before 31 December 2026 to stop interest from growing. A filed return can be revised until 31 March 2027.',
     },
   ],
   faqs: [
