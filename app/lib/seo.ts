@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { BASE_URL, SITE } from './site'
+import { REVIEWER } from './experts'
 
 type BuildMetadataInput = {
   title: string
@@ -130,6 +131,8 @@ export function organizationJsonLd() {
         addressCountry: SITE.address.country,
       },
       sameAs,
+      // Ties the business to the founder's profile for brand searches.
+      founder: { '@type': 'Person', name: REVIEWER.name, url: `${BASE_URL}/experts/${REVIEWER.slug}`, ...(REVIEWER.photo ? { image: `${BASE_URL}${REVIEWER.photo}` } : {}) },
     },
   ]
 }

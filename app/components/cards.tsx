@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowRight, Star, Calculator as CalcIcon, BookOpen, Clock, Check, FileText, Receipt, Percent, Building2, ClipboardCheck, ScrollText, BookOpenCheck, Landmark, type LucideIcon } from 'lucide-react'
 import { Badge, CheckList, PriceTag } from './ui'
 import { servicePath, unitSuffix, servicesIn, CATEGORY_PATH, type Service, type ServiceCategoryId } from '@/app/lib/services'
@@ -127,12 +128,24 @@ export function expertInitials(name: string) {
   return name.replace(/^(CMA|CA|CS)\s+/, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()
 }
 
+// Photo when the owner has supplied one, initials otherwise. Sized by the
+// caller's className; the image fills it and keeps the face at the top.
+export function ExpertAvatar({ expert, className, textClass, sizes }: { expert: Expert; className: string; textClass: string; sizes: string }) {
+  if (expert.photo) {
+    return (
+      <div className={`relative shrink-0 overflow-hidden bg-bg-alt ${className}`}>
+        <Image src={expert.photo} alt={`${expert.name}, ${expert.credentialLabel}`} fill sizes={sizes} className="object-cover object-top" />
+      </div>
+    )
+  }
+  return <div className={`flex shrink-0 items-center justify-center bg-navy-900 font-bold text-white ${className} ${textClass}`}>{expertInitials(expert.name)}</div>
+}
+
 export function ExpertCard({ expert, compact }: { expert: Expert; compact?: boolean }) {
-  const initials = expertInitials(expert.name)
   if (compact) {
     return (
       <article className="flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)]">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy-900 text-lg font-bold text-white">{initials}</div>
+        <ExpertAvatar expert={expert} className="h-14 w-14 rounded-full" textClass="text-lg" sizes="56px" />
         <div className="min-w-0">
           {expert.role === 'Founder' && <div className="mb-1"><FounderTag /></div>}
           <div className="flex flex-wrap items-center gap-2">
@@ -153,7 +166,7 @@ export function ExpertCard({ expert, compact }: { expert: Expert; compact?: bool
         </div>
       </div>
       <div className="-mt-10 flex flex-1 flex-col px-6 pb-6">
-        <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white text-2xl font-extrabold text-navy-900 shadow-[var(--shadow-lift)] ring-4 ring-white">{initials}</div>
+        <ExpertAvatar expert={expert} className="h-24 w-20 rounded-2xl shadow-[var(--shadow-lift)] ring-4 ring-white" textClass="text-2xl" sizes="80px" />
         {expert.role === 'Founder' && <div className="mt-4"><FounderTag /></div>}
         <h3 className={`${expert.role === 'Founder' ? 'mt-1.5' : 'mt-4'} text-xl font-bold tracking-tight text-navy-900`}>
           <Link href={`/experts/${expert.slug}`} className="hover:text-green-700">{expert.name}</Link>

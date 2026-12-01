@@ -8,7 +8,7 @@ import { publishedExperts, getExpert } from '@/app/lib/experts'
 import { GUIDES, guidePath } from '@/app/lib/guides'
 import JsonLd from '@/app/components/JsonLd'
 import { Container, Breadcrumbs, Badge, CtaBand } from '@/app/components/ui'
-import { GuideCard, expertInitials, FounderTag } from '@/app/components/cards'
+import { GuideCard, ExpertAvatar, FounderTag } from '@/app/components/cards'
 
 type Params = { slug: string }
 
@@ -45,6 +45,7 @@ export default async function ExpertPage({ params }: { params: Promise<Params> }
             knowsLanguage: e.languages,
             hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Professional certification', name: e.credentialLabel },
             description: e.bio,
+            ...(e.photo ? { image: `${BASE_URL}${e.photo}` } : {}),
           },
           breadcrumbJsonLd([{ name: 'Experts', path: '/experts' }, { name: e.name, path }], path)
         )}
@@ -53,7 +54,7 @@ export default async function ExpertPage({ params }: { params: Promise<Params> }
         <Breadcrumbs crumbs={[{ name: 'Experts', path: '/experts' }, { name: e.name, path }]} />
         <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
           <div className="rounded-3xl border border-border bg-card p-8 shadow-[var(--shadow-card)]">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-navy-900 text-2xl font-bold text-white">{expertInitials(e.name)}</div>
+            <ExpertAvatar expert={e} className="h-40 w-32 rounded-2xl" textClass="text-3xl" sizes="128px" />
             {e.role === 'Founder' && <div className="mt-5"><FounderTag /></div>}
             <h1 className={`${e.role === 'Founder' ? 'mt-1.5' : 'mt-5'} text-3xl font-extrabold tracking-tight text-navy-900`}>{e.name}</h1>
             <p className="mt-1 text-sm text-text-2">{e.title}</p>

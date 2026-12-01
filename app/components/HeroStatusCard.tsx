@@ -13,7 +13,7 @@ import { Check, FileCheck2, MessageCircle } from 'lucide-react'
 
 const ROWS = [
   { label: 'Service', value: 'ITR-2 with capital gains' },
-  { label: 'Expert', value: 'CMA Sahil, assigned' },
+  { label: 'Expert', value: 'CMA Sahil Mehra, assigned' },
   { label: 'Documents', value: '6 / 6 received' },
 ]
 const REFUND = 18340

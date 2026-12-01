@@ -24,7 +24,7 @@ const FAQS = [
   { q: 'What happens after the call?', a: 'You receive a written summary within one working day: what we discussed, the recommendation, and the next steps with prices if a service is needed.' },
   { q: 'Is the fee adjustable?', a: 'Yes. The consultation fee is deducted from any service you purchase within 30 days.' },
   { q: 'Can I reschedule?', a: 'Free up to 4 hours before the slot. Within 4 hours, one reschedule is allowed at no charge; a second one is treated as a new booking.' },
-  { q: 'Who will I speak to?', a: 'A qualified professional from our panel matched to your topic. For most individual tax questions this is CMA Sahil. Audit and certification questions are routed to an empanelled Chartered Accountant.' },
+  { q: 'Who will I speak to?', a: 'A qualified professional from our panel matched to your topic. For most individual tax questions this is CMA Sahil Mehra. Company, LLP and ROC questions go to CA Abhinav Gupta. Audit and certification questions are routed to an empanelled Chartered Accountant.' },
   { q: 'Do you give advice on WhatsApp for free?', a: 'We answer quick factual questions on WhatsApp free. Anything that needs us to look at your numbers or documents is a consultation, so that you get a considered, written answer.' },
 ]
 
