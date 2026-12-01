@@ -212,7 +212,7 @@ export const DEADLINES: Deadline[] = [
     body: [
       'Belated returns cannot carry forward business or capital losses and cannot opt into the old regime for business income. Refunds are still allowed.',
       'Finance Act 2026 extended the revised return window to the end of the assessment year, so 31 March 2027 for AY 2026-27, and added a fee under the new section 234-I for revisions filed after 31 December: ₹1,000 if total income is up to ₹5 lakh, ₹5,000 otherwise. A revision filed by 31 December 2026 carries no fee.',
-      'An updated return can be filed within 48 months of the end of the assessment year, so up to 31 March 2031 for AY 2026-27, with additional tax of 25%, 50%, 60% or 70% of the tax and interest depending on the year of filing. From 1 March 2026 a further 10% applies if it is filed after a reassessment notice, and an updated return may now also be filed to reduce a loss.',
+      'An updated return can be filed within 48 months of the end of the assessment year, so up to 31 March 2031 for AY 2026-27, with additional tax of 25%, 50%, 60% or 70% of the tax and interest depending on the year of filing. From 1 March 2026 a further 10% applies if it is filed in response to a reassessment notice under section 148, and an updated return may now also be filed to reduce a loss, if the original loss return was filed by the due date.',
     ],
     faqs: [
       { q: 'What is the last date for a belated return for AY 2026-27?', a: '31 December 2026, with a late fee of ₹5,000, or ₹1,000 if total income does not exceed ₹5 lakh.' },

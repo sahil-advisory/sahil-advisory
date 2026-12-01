@@ -22,7 +22,7 @@ export const guide: Guide = {
   excerpt:
     'The three ways to file or fix a return after the due date, what each one costs in fees, interest and additional tax, and the benefits you give up when you file late.',
   datePublished: '2026-09-06',
-  dateModified: '2026-11-16',
+  dateModified: '2026-12-01',
   readMinutes: 11,
   sections: [
     {
@@ -30,7 +30,7 @@ export const guide: Guide = {
       items: [
         'A belated return under section 139(4) for AY 2026-27 can be filed until 31 December 2026 with a late fee of ₹5,000 (₹1,000 if income is up to ₹5 lakh) plus 1% monthly interest on unpaid tax.',
         'A revised return under section 139(5) fixes mistakes in an already filed return. Since the Finance Act 2026 it can be filed until 31 March 2027: free until 31 December 2026, then with a new fee under section 234-I of ₹1,000 (income up to ₹5 lakh) or ₹5,000. A belated return can itself be revised.',
-        'If no return is filed by 31 December 2026, the only route is an updated return (ITR-U) under section 139(8A), within 48 months of the end of the assessment year, by paying additional tax of 25%, 50%, 60% or 70%, plus a further 10% if filed after a reassessment notice.',
+        'If no return is filed by 31 December 2026, the only route is an updated return (ITR-U) under section 139(8A), within 48 months of the end of the assessment year, by paying additional tax of 25%, 50%, 60% or 70%, plus a further 10% if filed in response to a reassessment notice under section 148.',
         'Belated filers lose the right to carry forward business and capital losses, and lose the option to choose the old tax regime.',
       ],
     },
@@ -138,7 +138,7 @@ export const guide: Guide = {
     { type: 'heading', text: 'Updated return (ITR-U) under section 139(8A)', id: 'updated-return-itr-u' },
     {
       type: 'paragraph',
-      text: 'Section 139(8A), inserted by the Finance Act 2022 and extended by the Finance Act 2025, lets any taxpayer file an updated return within 48 months from the end of the relevant assessment year. It works whether or not you filed an original, belated or revised return. The price is additional tax on top of the normal tax and interest, and the form is ITR-U attached to the applicable ITR. From 1 March 2026 a further 10% additional tax applies if the ITR-U is filed after a reassessment notice for that year.',
+      text: 'Section 139(8A), inserted by the Finance Act 2022 and extended by the Finance Act 2025, lets any taxpayer file an updated return within 48 months from the end of the relevant assessment year. It works whether or not you filed an original, belated or revised return. The price is additional tax on top of the normal tax and interest, and the form is ITR-U attached to the applicable ITR. From 1 March 2026 a further 10% additional tax applies if the ITR-U is filed in response to a reassessment notice under section 148 for that year.',
     },
     {
       type: 'table',
@@ -149,7 +149,7 @@ export const guide: Guide = {
         ['24 to 36 months', '60% of tax plus interest', '31 March 2030'],
         ['36 to 48 months', '70% of tax plus interest', '31 March 2031'],
       ],
-      caption: 'AY 2026-27 ends on 31 March 2027. ITR-U for this year matters once the belated window closes on 31 December 2026 and the revised window on 31 March 2027. Add a further 10% if filed after a reassessment notice.',
+      caption: 'AY 2026-27 ends on 31 March 2027. ITR-U for this year matters once the belated window closes on 31 December 2026 and the revised window on 31 March 2027. Add a further 10% if filed in response to a reassessment notice under section 148.',
     },
     {
       type: 'paragraph',
@@ -175,10 +175,10 @@ export const guide: Guide = {
     {
       type: 'list',
       items: [
-        'It cannot reduce your tax liability, or create or increase a refund, compared with the earlier return. From 1 March 2026 it can, however, be filed to reduce a loss.',
+        'It cannot reduce your tax liability, or create or increase a refund, compared with the earlier return. From 1 March 2026 it can, however, be filed to reduce a loss, provided the original loss return was filed by the due date.',
         'Only one ITR-U per assessment year; it cannot itself be updated again.',
         'Not allowed once a search under section 132, survey under 133A or requisition has been initiated against you.',
-        'Not allowed where an assessment, reassessment or revision for that year is pending or completed, with one exception added from 1 March 2026: an ITR-U can be filed after a reassessment notice has been issued for that year, with a further 10% additional tax.',
+        'Not allowed where an assessment, reassessment or revision for that year is pending or completed, with one exception added from 1 March 2026: an ITR-U can be filed in response to a reassessment notice under section 148, within the time the notice allows, with a further 10% additional tax. It then replaces any other reply to that notice.',
         'Not allowed if prosecution proceedings have been initiated for that year.',
       ],
     },
@@ -195,9 +195,9 @@ export const guide: Guide = {
         ['Original return required', 'No', 'Yes', 'No'],
         ['Deadline', '31 Dec 2026', '31 Mar 2027', '31 Mar 2031'],
         ['Late fee', 'Yes, 234F', '234-I fee if filed after 31 Dec 2026', '234F, if no earlier return'],
-        ['Additional tax', 'No', 'No', '25% to 70%, plus 10% after a reassessment notice'],
+        ['Additional tax', 'No', 'No', '25% to 70%, plus 10% if filed in response to a reassessment notice'],
         ['Can claim a refund', 'Yes', 'Yes', 'No increase in refund'],
-        ['Can declare a loss', 'Yes, but no carry forward of business or capital loss', 'Yes', 'Only to reduce a loss (from 1 March 2026)'],
+        ['Can declare a loss', 'Yes, but no carry forward of business or capital loss', 'Yes', 'Only to reduce a loss shown in an on-time return (from 1 March 2026)'],
         ['Old regime allowed', 'No (for non-business taxpayers)', 'Yes, if original was on time', 'Follows the original return'],
         ['Number of times', 'Once', 'Unlimited before deadline', 'Once per year'],
       ],
@@ -233,7 +233,7 @@ export const guide: Guide = {
     },
     {
       q: 'How much is the additional tax on ITR-U?',
-      a: '25% of the aggregate tax and interest if filed within 12 months of the end of the assessment year, 50% within 24 months, 60% within 36 months and 70% within 48 months. From 1 March 2026 a further 10% applies if the ITR-U is filed after a reassessment notice.',
+      a: '25% of the aggregate tax and interest if filed within 12 months of the end of the assessment year, 50% within 24 months, 60% within 36 months and 70% within 48 months. From 1 March 2026 a further 10% applies if the ITR-U is filed in response to a reassessment notice under section 148.',
     },
     {
       q: 'Can I claim a refund through ITR-U?',

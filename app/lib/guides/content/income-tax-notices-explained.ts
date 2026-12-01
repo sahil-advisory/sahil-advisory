@@ -169,7 +169,7 @@ export const guide: Guide = {
     },
     {
       type: 'paragraph',
-      text: 'The information behind a 148A notice usually comes from the Statement of Financial Transactions: a property purchase above ₹30 lakh, cash deposits above ₹10 lakh, mutual fund or share purchases above ₹10 lakh, credit card payments above ₹10 lakh, or a foreign remittance. If the transaction is already explained in the return of that year, or funded from disclosed sources, say so with proof in the 148A reply. A well-documented reply often ends the proceeding at the 148A(3) stage. If the income was genuinely omitted, note that from 1 March 2026 an updated return (ITR-U) can be filed even after a reassessment notice, with a further 10% additional tax on top of the usual 25% to 70%.',
+      text: 'The information behind a 148A notice usually comes from the Statement of Financial Transactions: a property purchase above ₹30 lakh, cash deposits above ₹10 lakh, mutual fund or share purchases above ₹10 lakh, credit card payments above ₹10 lakh, or a foreign remittance. If the transaction is already explained in the return of that year, or funded from disclosed sources, say so with proof in the 148A reply. A well-documented reply often ends the proceeding at the 148A(3) stage. If the income was genuinely omitted, note that from 1 March 2026 an updated return (ITR-U) can be filed in response to a section 148 notice, within the time the notice allows, with a further 10% additional tax on top of the usual 25% to 70%. Filing it is then your reply to the notice.',
     },
     { type: 'heading', text: 'What triggers notices: AIS, TDS and high-value transactions', id: 'common-triggers' },
     {

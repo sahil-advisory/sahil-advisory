@@ -163,7 +163,7 @@ export const guide: Guide = {
         'STT on derivatives from 1 April 2026: futures up from 0.02% to 0.05%, options premium from 0.1% to 0.15%, and exercised options from 0.125% to 0.15%.',
         'Buybacks: proceeds are taxed as capital gains in the hands of shareholders instead of as dividend, with additional tax for promoters.',
         'Revised returns: the window runs to 12 months from the end of the year (31 March 2027 for AY 2026-27), with a fee of ₹1,000 or ₹5,000 for a revision filed after nine months.',
-        'Updated returns: a further 10% additional tax if filed after a reassessment notice, and an updated return may now be filed to reduce a loss.',
+        'Updated returns: a further 10% additional tax if filed in response to a reassessment notice under section 148, and an updated return may now be filed to reduce a loss, if the original loss return was filed by the due date.',
         'TCS from 1 April 2026: remittances for education or medical treatment above ₹10 lakh at 2% (was 5%), overseas tour packages at a flat 2%, and liquor, scrap and minerals at 2%.',
         'TDS: supply of manpower is treated as work (contractor rates of 1% or 2%), and from 1 October 2026 an individual buying property from a non-resident no longer needs a TAN.',
       ],

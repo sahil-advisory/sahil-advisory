@@ -569,7 +569,7 @@ export const SERVICES: Service[] = [
     turnaroundDays: '2 business days',
     faqs: [{ q: 'How much extra tax does ITR-U cost?', a: '25% of tax and interest if filed within 12 months of the end of the AY, 50% within 24 months, 60% within 36 months and 70% within 48 months.' }],
     keywords: ['itr u filing', 'updated return 139(8a)'],
-    relatedGuides: ['belated-revised-updated-return'], relatedCalculators: [],
+    relatedGuides: ['itr-u-last-date-by-year', 'belated-revised-updated-return'], relatedCalculators: [],
   },
   {
     slug: 'itr-llp', category: 'itr', name: 'ITR for Partnership Firms and LLPs', whoFor: 'LLPs and partnership firms, ITR-5',

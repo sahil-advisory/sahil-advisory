@@ -139,6 +139,18 @@ SECONDARY only: 143(2)->270(2). 142(1): sources disagree, state no number.
 - Professional tax: none in Chandigarh or Haryana. Punjab State Development
   Tax exists; sources conflict on current collection, so state no amount.
 
+## Added 1 December 2026
+
+- GST item rates: see the comment and tables in
+  app/lib/guides/content/gst-rates-2026.ts (Notification 9/2025-CT(Rate),
+  16/2025-CT(Rate), PIB release and FAQs on the 56th Council). Tobacco and
+  pan masala 40% (biris 18%) and compensation cess nil from 1 February 2026
+  (Notification 19/2025-CT(Rate), 03/2025-Comp. Cess (Rate)). 57th Council
+  items reported notified from 1 November 2026, not yet seen on CBIC.
+- ITR-U: AY 2026-27 opens only from 1 April 2027. Extra 10% applies only to
+  an ITR-U filed in response to a s.148 notice (rates 35/60/70/80). Loss can
+  be reduced only where the original loss return was filed on time.
+
 ## Copy rules (from AGENTS.md)
 
 "expert-assisted", "qualified professional (CMA/CA)"; never "CA-assisted".
