@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Star, Calculator as CalcIcon, BookOpen, Clock, Check, FileText, Receipt, Percent, Building2, ClipboardCheck, ScrollText, BookOpenCheck, Landmark, type LucideIcon } from 'lucide-react'
-import { Badge, CheckList, PriceTag } from './ui'
+import { ArrowRight, Star, Calculator as CalcIcon, BookOpen, Clock, Check, FileText, ReceiptIndianRupee, Percent, Building2, ClipboardCheck, ScrollText, BookOpenCheck, Landmark, type LucideIcon } from 'lucide-react'
+import { Badge, PriceTag } from './ui'
 import { servicePath, unitSuffix, servicesIn, CATEGORY_PATH, type Service, type ServiceCategoryId } from '@/app/lib/services'
 import { formatINR } from '@/app/lib/format'
 import type { Expert } from '@/app/lib/experts'
@@ -19,35 +19,55 @@ export function PlanCard({ service, compact, hideBadge }: { service: Service; co
   const href = servicePath(service)
   const wa = whatsappLink(`Hi, I want to get started with ${service.name}.`)
   const showBadge = service.popular && !hideBadge
+  const Icon = CATEGORY_ICON[service.category]
+  const items = service.includes.slice(0, compact ? 2 : 3)
   return (
     <article
-      className={`relative flex flex-col rounded-2xl border bg-card p-5 sm:p-6 shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-lift)] ${
-        showBadge ? 'border-green-600 ring-1 ring-green-600' : 'border-border'
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] motion-reduce:transition-none ${
+        showBadge ? 'border-green-600 ring-1 ring-green-600' : 'border-border hover:border-green-600/50'
       }`}
     >
-      {showBadge && (
-        <span className="absolute -top-3 left-5">
-          <Badge tone="gold">Most popular</Badge>
-        </span>
-      )}
-      <h3 className="text-lg font-bold text-navy-900 leading-snug">
-        <Link href={href} className="hover:text-green-700">{service.name}</Link>
-      </h3>
-      <p className="mt-1 text-xs font-medium text-muted">{service.whoFor}</p>
-      {!compact && <CheckList items={service.includes.slice(0, 3)} className="mt-4" />}
-      <div className="mt-5 border-t border-border pt-4">
-        <PriceTag price={service.price} mrp={service.mrp} unit={unitSuffix(service.unit)} quote={service.price === null ? (service.quoteLabel ?? 'Quote after free triage') : undefined} from={service.priceFrom} note={compact ? undefined : service.priceNote} />
-        <p className="mt-1 flex items-center gap-1 text-xs text-muted">
-          <Clock className="h-3.5 w-3.5" /> {service.turnaroundDays}
+      <div className={`h-1.5 ${showBadge ? 'bg-green-600' : 'bg-[linear-gradient(90deg,_var(--navy-900),_var(--green-600))]'}`} aria-hidden />
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-700 ring-1 ring-green-100">
+            <Icon className="h-5 w-5" aria-hidden />
+          </span>
+          {showBadge && <Badge tone="gold">Most popular</Badge>}
+        </div>
+        <h3 className="mt-4 text-lg font-bold leading-snug text-navy-900">
+          {/* The title link covers the whole card; the buttons sit above it. */}
+          <Link href={href} className="after:absolute after:inset-0 after:content-[''] group-hover:text-green-700">{service.name}</Link>
+        </h3>
+        <p className="mt-1 line-clamp-2 text-sm text-text-2">{service.whoFor}</p>
+
+        <div className="mt-5 rounded-xl bg-bg-alt px-4 py-3">
+          <PriceTag price={service.price} mrp={service.mrp} unit={unitSuffix(service.unit)} quote={service.price === null ? (service.quoteLabel ?? 'Quote after free triage') : undefined} from={service.priceFrom} note={compact ? undefined : service.priceNote} />
+        </div>
+
+        {items.length > 0 && (
+          <ul className="mt-4 space-y-2">
+            {items.map((it) => (
+              <li key={it} className="flex gap-2 text-sm leading-snug text-text-2">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-green-600" strokeWidth={2.5} aria-hidden />
+                <span>{it}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <p className="mt-4 flex items-center gap-1.5 text-xs font-medium text-muted">
+          <Clock className="h-3.5 w-3.5" aria-hidden /> {service.turnaroundDays}
         </p>
-      </div>
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        <Link href={href} className="rounded-lg border border-border-strong px-3 py-2 text-center text-sm font-semibold text-navy-900 hover:bg-bg-alt">
-          View details
-        </Link>
-        <TrackedLink event="plan_cta_click" props={{ plan: service.slug, category: service.category, placement: 'card' }} href={wa} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-green-600 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-green-700">
-          Get started
-        </TrackedLink>
+
+        <div className="relative z-10 mt-auto pt-5">
+          <TrackedLink event="plan_cta_click" props={{ plan: service.slug, category: service.category, placement: 'card' }} href={wa} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-700">
+            Get started <ArrowRight className="h-4 w-4" aria-hidden />
+          </TrackedLink>
+          <Link href={href} className="mt-2 flex w-full items-center justify-center whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-bg-alt">
+            View details
+          </Link>
+        </div>
       </div>
     </article>
   )
@@ -55,7 +75,7 @@ export function PlanCard({ service, compact, hideBadge }: { service: Service; co
 
 const CATEGORY_ICON: Record<ServiceCategoryId, LucideIcon> = {
   itr: FileText,
-  gst: Receipt,
+  gst: ReceiptIndianRupee,
   tds: Percent,
   registrations: Building2,
   audit: ClipboardCheck,

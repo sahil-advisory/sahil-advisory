@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import { buildMetadata, breadcrumbJsonLd, graph, webPageJsonLd, ORG_ID } from '@/app/lib/seo'
 import { BASE_URL } from '@/app/lib/site'
-import { CATEGORIES, CATEGORY_PATH, getCategory, servicesIn, servicePath, type ServiceCategoryId } from '@/app/lib/services'
+import { CATEGORIES, CATEGORY_PATH, getCategory, servicesIn, servicePath } from '@/app/lib/services'
 import { deadlineItems } from '@/app/lib/deadline-items'
 import { publishedExperts } from '@/app/lib/experts'
 import { GUIDES, guidePath } from '@/app/lib/guides'
@@ -15,6 +15,7 @@ import FaqJsonLd from '@/app/components/FaqJsonLd'
 import DeadlineWidget from '@/app/components/DeadlineWidget'
 import CallbackForm from '@/app/components/CallbackForm'
 import PlanFinder from '@/app/components/PlanFinder'
+import { CALLBACK_OPTIONS } from '@/app/lib/callback-options'
 import { Container, Breadcrumbs, TrustStrip, ProcessSteps, SectionHeading, FaqAccordion, CtaBand, Button } from '@/app/components/ui'
 import { PlanCard, ExpertCard } from '@/app/components/cards'
 import { midSentence } from '@/app/lib/format'
@@ -35,16 +36,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return buildMetadata({ title: c.metaTitle, description: c.metaDescription, path: CATEGORY_PATH[c.id], keywords: c.keywords })
 }
 
-const CALLBACK_OPTIONS: Record<ServiceCategoryId, { label: string; values: string[] }> = {
-  itr: { label: 'Income source', values: ['Salary / pension', 'Capital gains', 'F&O / intraday', 'Freelance / business', 'NRI', 'Not sure'] },
-  gst: { label: 'Turnover', values: ['Not registered yet', 'Up to ₹1.5 Cr', '₹1.5 to 5 Cr', 'Above ₹5 Cr'] },
-  tds: { label: 'Return type', values: ['Monthly deposit', 'Quarterly 24Q / 26Q', 'Correction', 'Property 26QB'] },
-  registrations: { label: 'Registration', values: ['Pvt Ltd / LLP / OPC', 'MSME / IEC / DSC', 'GST / TAN / PAN', 'Bank loan report', 'Not sure'] },
-  notices: { label: 'Notice type', values: ['Income tax 143(1) / 139(9)', 'Scrutiny / reassessment', 'GST notice', 'TDS default', 'Not sure'] },
-  audit: { label: 'Audit type', values: ['Tax audit 44AB', 'Statutory audit', 'Cost audit', 'Internal audit', 'Stock audit', 'Not sure'] },
-  accounting: { label: 'You need', values: ['Monthly bookkeeping', 'Cleanup of old books', 'Payroll', 'MIS / virtual CFO', 'Business outside India', 'Not sure'] },
-  loans: { label: 'Facility', values: ['Cash credit / overdraft', 'Term loan', 'Bank guarantee / LC', 'Mudra / CGTMSE', 'Renewal or takeover', 'Not sure'] },
-}
 
 export default async function CategoryPage({ params }: { params: Promise<Params> }) {
   const { category } = await params

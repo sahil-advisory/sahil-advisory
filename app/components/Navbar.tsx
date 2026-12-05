@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, ChevronDown, FileText, Receipt, Percent, Building2, ScrollText, Headset, Calculator, BookOpen, CalendarClock, ClipboardCheck, BookOpenCheck, Landmark } from 'lucide-react'
+import { Menu, X, ChevronDown, FileText, ReceiptIndianRupee, Percent, Building2, ScrollText, Headset, Calculator, BookOpen, CalendarClock, ClipboardCheck, BookOpenCheck, Landmark } from 'lucide-react'
 import { SITE, WHATSAPP_DEFAULT } from '@/app/lib/site'
 import { track } from '@/app/lib/analytics'
 import { Logo } from './Logo'
@@ -61,7 +61,7 @@ function MegaPanel({ open, width, children }: { open: boolean; width: string; ch
 
 const returns = [
   { label: 'ITR Filing', desc: 'Salaried, traders, freelancers, NRI', href: '/services/itr', icon: FileText },
-  { label: 'GST Returns', desc: 'Registration, monthly, QRMP, annual', href: '/services/gst', icon: Receipt },
+  { label: 'GST Returns', desc: 'Registration, monthly, QRMP, annual', href: '/services/gst', icon: ReceiptIndianRupee },
   { label: 'TDS Returns', desc: 'Forms 138, 140 (24Q, 26Q), 141, corrections', href: '/services/tds', icon: Percent },
   { label: 'Accounting', desc: 'Bookkeeping, payroll, virtual CFO, global', href: '/services/accounting', icon: BookOpenCheck },
 ]

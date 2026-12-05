@@ -100,21 +100,28 @@ export function Badge({ children, tone = 'green' }: { children: ReactNode; tone?
 export function PriceTag({ price, mrp, unit, size = 'md', quote, from, note }: { price: number | null; mrp?: number; unit?: string; size?: 'md' | 'lg'; quote?: string; from?: boolean; note?: string }) {
   if (price === null) {
     return (
-      <div className="font-mono tabular">
-        <span className={`${size === 'lg' ? 'text-2xl' : 'text-lg'} font-bold text-navy-900`}>{quote ?? 'Quoted after free triage'}</span>
-        {mrp ? <span className="ml-2 text-sm text-muted">from {formatINR(mrp)}</span> : null}
+      <div>
+        <p className={`${size === 'lg' ? 'text-xl' : 'text-base'} font-bold leading-snug text-navy-900`}>{quote ?? 'Quoted after free triage'}</p>
+        {mrp ? <p className="mt-0.5 font-mono tabular text-xs text-muted">Typically from {formatINR(mrp)}</p> : null}
+        {note && <p className="mt-1 text-xs text-muted">{note}</p>}
       </div>
     )
   }
+  const saving = mrp && mrp > price && price > 0 ? Math.round(((mrp - price) / mrp) * 100) : 0
   return (
     <div>
-      <div className="flex items-baseline gap-2 font-mono tabular">
-        {mrp && mrp > price ? <span className="text-sm text-muted line-through">{formatINR(mrp)}</span> : null}
-        {from && price > 0 && <span className="text-sm font-semibold text-text-2">from</span>}
-        <span className={`${size === 'lg' ? 'text-3xl' : 'text-2xl'} font-bold text-navy-900`}>{price === 0 ? 'Free' : formatINR(price)}</span>
-        {unit ? <span className="text-sm text-text-2">{unit}</span> : null}
-        {price > 0 && <span className="text-xs text-muted">+ 18% GST</span>}
+      {(saving > 0 || from) && (
+        <div className="mb-1 flex flex-wrap items-center gap-2">
+          {saving > 0 && <span className="font-mono tabular text-sm text-muted line-through">{formatINR(mrp!)}</span>}
+          {saving > 0 && <span className="rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-bold text-green-700">Save {saving}%</span>}
+          {from && price > 0 && <span className="text-xs font-semibold uppercase tracking-wider text-text-2">From</span>}
+        </div>
+      )}
+      <div className="flex flex-wrap items-baseline gap-x-1.5">
+        <span className={`${size === 'lg' ? 'text-4xl' : 'text-3xl'} font-mono tabular font-bold tracking-tight text-navy-900`}>{price === 0 ? 'Free' : formatINR(price)}</span>
+        {unit ? <span className="whitespace-nowrap text-sm font-medium text-text-2">{unit}</span> : null}
       </div>
+      <p className="mt-0.5 text-xs text-muted">{price > 0 ? 'Plus 18% GST' : 'No charge'}</p>
       {note && <p className="mt-1 text-xs text-muted">{note}</p>}
     </div>
   )

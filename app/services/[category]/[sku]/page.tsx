@@ -13,6 +13,7 @@ import JsonLd from '@/app/components/JsonLd'
 import FaqJsonLd from '@/app/components/FaqJsonLd'
 import DeadlineWidget from '@/app/components/DeadlineWidget'
 import CallbackForm from '@/app/components/CallbackForm'
+import { CALLBACK_OPTIONS } from '@/app/lib/callback-options'
 import PlanDetails from '@/app/components/PlanDetails'
 import TrackedLink from '@/app/components/TrackedLink'
 import PageEvent from '@/app/components/PageEvent'
@@ -134,7 +135,7 @@ export default async function SkuPage({ params }: { params: Promise<Params> }) {
             </div>
             <div className="space-y-4 lg:pl-4">
               {deadlines.length > 0 && <DeadlineWidget items={deadlines} />}
-              <CallbackForm compact service={s.name} title="Questions? Get a free callback." />
+              <CallbackForm compact service={s.name} title="Questions? Get a free callback." options={CALLBACK_OPTIONS[c.id]} />
             </div>
           </div>
         </Container>
@@ -185,7 +186,7 @@ export default async function SkuPage({ params }: { params: Promise<Params> }) {
           </div>
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">Other {midSentence(c.navLabel)} plans</p>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {others.map((o) => (
                 <PlanCard key={o.slug} service={o} compact />
               ))}
