@@ -53,7 +53,7 @@ export function sitemapEntries(section: SitemapSection): Entry[] {
     case 'services':
       return [
         ...CATEGORIES.map((c) => ({ url: u(CATEGORY_PATH[c.id]), lastModified: c.dateAdded ? new Date(c.dateAdded) : STATIC_DATE, changeFrequency: 'weekly' as const, priority: 0.9 })),
-        ...SERVICES.map((s) => ({ url: u(servicePath(s)), lastModified: s.dateAdded ? new Date(s.dateAdded) : STATIC_DATE, changeFrequency: 'monthly' as const, priority: s.popular ? 0.85 : 0.7 })),
+        ...SERVICES.map((s) => ({ url: u(servicePath(s)), lastModified: new Date(s.dateModified ?? s.dateAdded ?? STATIC_DATE), changeFrequency: 'monthly' as const, priority: s.popular ? 0.85 : 0.7 })),
       ]
     case 'guides':
       return [

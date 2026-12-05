@@ -37,6 +37,11 @@ export interface Service {
   // ISO date the page went live, for an honest sitemap lastmod. Omit for
   // pages that predate the field (they use STATIC_DATE).
   dateAdded?: string
+  // Last substantive content edit; wins over dateAdded in the sitemap.
+  dateModified?: string
+  // Plan-specific explanation shown on the plan page. Each plan needs its own
+  // words: near-identical template pages are what Google leaves unindexed.
+  details?: { heading: string; text: string }[]
 }
 
 export interface ServiceCategory {
@@ -595,101 +600,123 @@ export const SERVICES: Service[] = [
   {
     slug: 'gst-registration', category: 'gst', name: 'GST Registration', whoFor: 'New businesses, freelancers crossing the threshold, e-commerce sellers',
     shortDesc: 'Application, document preparation, ARN tracking and query replies until the GSTIN is issued.',
-    longDesc: 'End-to-end GST registration including business type selection, HSN/SAC codes, document formatting, ARN tracking and replies to clarification notices. Includes a compliance calendar once your GSTIN is allotted.',
+    longDesc: 'End-to-end GST registration: choosing between regular and composition, the right HSN and SAC codes, the application with Aadhaar authentication, ARN tracking and replies to any clarification notice until the GSTIN is issued. Small applicants can use the simplified route that grants registration in 3 working days. Includes a compliance calendar once your GSTIN is allotted.',
     unit: 'one_time', mrp: 1999, price: 1499,
     includes: ['Eligibility and scheme advice (regular vs composition)', 'Application with correct HSN / SAC codes', 'Aadhaar authentication support', 'Clarification notice replies', 'Post-registration compliance calendar'],
     documents: ['PAN and Aadhaar of proprietor / partners / directors', 'Business address proof and NOC or rent agreement', 'Bank statement or cancelled cheque', 'Photograph', 'Incorporation certificate for companies / LLPs'],
     turnaroundDays: '3 to 7 business days',
-    faqs: [{ q: 'Is GST registration free?', a: 'The government charges no fee. Our fee covers preparation, filing and follow-up until approval.' }],
+    faqs: [{ q: 'Is GST registration free?', a: 'The government charges no fee. Our fee covers preparation, filing and follow-up until approval.' }, { q: 'How long does GST registration take?', a: '3 working days under the simplified rule 14A route, otherwise about 7 working days after Aadhaar authentication, longer if the officer raises a query or orders physical verification.' }, { q: 'Can I register voluntarily below the limit?', a: 'Yes. Voluntary registration lets you claim input tax credit and sell to businesses that want GST invoices, but every return then has to be filed, even nil returns.' }],
     keywords: ['gst registration online', 'gst registration for freelancers', 'gst registration documents'],
-    relatedGuides: ['gst-registration-guide'], relatedCalculators: ['gst'],
+    relatedGuides: ['gst-registration-guide', 'gst-rates-2026'], relatedCalculators: ['gst'],
+    details: [{ heading: 'When registration is compulsory', text: 'Registration is required once aggregate turnover crosses ₹40 lakh for goods or ₹20 lakh for services (lower limits apply in some special category states). It is required from the first sale, whatever the turnover, if you supply goods to another state, sell goods through an e-commerce operator, or are liable to pay tax under reverse charge.' }, { heading: 'The 3-day route for small applicants', text: 'Since 1 November 2025, an applicant who completes Aadhaar authentication and expects output tax on supplies to registered businesses of no more than ₹2.5 lakh a month can opt for registration within 3 working days under rule 14A. Most new freelancers, consultants and small traders qualify.' }],
+    dateModified: '2026-12-05'
   },
   {
     slug: 'gst-nil-return', category: 'gst', name: 'GST Nil Return', whoFor: 'Registered but no sales or purchases this period',
     shortDesc: 'Keeps your GSTIN active and avoids ₹20 per day late fee. Free, sign-up required.',
-    longDesc: 'A registered taxpayer must file GSTR-1 and GSTR-3B every period even with no activity. We file nil returns free to keep you compliant, and you can upgrade to a paid plan whenever business starts.',
+    longDesc: 'A registered taxpayer must file GSTR-1 and GSTR-3B for every period, even with no sales, purchases or tax. Missing nil returns costs ₹20 a day in late fee and, if it continues, can lead to cancellation of the registration. We file nil returns free so your GSTIN stays in good standing, and you can move to a paid plan when business starts.',
     unit: 'one_time', mrp: 0, price: 0,
     includes: ['Nil GSTR-1 and GSTR-3B', 'Filed same day', 'Late fee avoidance'],
-    documents: ['GST login OTP access'], turnaroundDays: 'Same day', faqs: [], keywords: ['gst nil return filing'], relatedGuides: [], relatedCalculators: [],
+    documents: ['GST login OTP access'], turnaroundDays: 'Same day', faqs: [{ q: 'What is the late fee for a nil GST return?', a: '₹20 a day (₹10 CGST and ₹10 SGST), capped at ₹500 per return.' }, { q: 'Can a nil return be filed by SMS?', a: 'Yes. Nil GSTR-1 and nil GSTR-3B can be filed by SMS from the registered mobile number, as well as on the portal.' }, { q: 'Do I need to file nil returns if I have stopped business?', a: 'Yes, until the registration is cancelled. If the business has closed, apply for cancellation and file the final return, GSTR-10, rather than filing nil returns indefinitely.' }], keywords: ['gst nil return filing'], relatedGuides: ['gst-return-filing-guide'], relatedCalculators: [],
+    details: [{ heading: 'Why a nil return still matters', text: 'Unfiled returns stop you filing the next ones, block e-way bills and can lead the officer to cancel the registration. The GST portal also no longer accepts a return more than three years after its due date, so a long gap can leave periods that can never be regularised.' }, { heading: 'When you cannot file nil', text: 'A return is nil only if there were no outward supplies, no inward supplies under reverse charge, no input tax credit to claim and no tax to pay. If any of these happened, even once, a regular return is needed.' }],
+    dateModified: '2026-12-05'
   },
   {
     slug: 'gst-monthly', category: 'gst', name: 'GSTR-1 and GSTR-3B Monthly', whoFor: 'Regular taxpayers filing monthly',
     shortDesc: 'Monthly outward supplies and summary return with ITC matched to GSTR-2B before filing.',
-    longDesc: 'Complete monthly GST compliance: GSTR-1 with B2B, B2C, credit notes and HSN summary, IMS actioning, ITC reconciliation against GSTR-2B, GSTR-3B with challan and a monthly summary report.',
+    longDesc: 'Complete monthly GST compliance for regular taxpayers: GSTR-1 with B2B, B2C, credit notes and HSN summary by the 11th; Invoice Management System actions on your suppliers\' invoices; input tax credit matched with GSTR-2B; and GSTR-3B with the challan by the 20th. You see a draft summary before anything is filed, and get a monthly report.',
     unit: 'month', mrp: 1199, price: 999, popular: true,
     includes: ['GSTR-1 by the 11th', 'ITC reconciliation with GSTR-2B and IMS', 'GSTR-3B by the 20th with challan', 'Monthly summary and due-date reminders', '₹899/month on 12-month prepay'],
     documents: ['Sales register or invoices', 'Purchase register or invoices', 'GST portal access'],
-    turnaroundDays: 'Before each due date', faqs: [],
+    turnaroundDays: 'Before each due date', faqs: [{ q: 'Who must file monthly?', a: 'Taxpayers with aggregate turnover above ₹5 crore, and those up to ₹5 crore who have not opted for the quarterly QRMP scheme.' }, { q: 'What is the late fee for GSTR-3B?', a: '₹50 a day, capped at ₹2,000 for turnover up to ₹1.5 crore, ₹5,000 up to ₹5 crore and ₹10,000 above, plus 18% interest on tax paid late.' }, { q: 'Can GSTR-3B be revised?', a: 'No. Errors are adjusted in a later month, which is why we share a draft before filing.' }],
     keywords: ['gstr 1 filing', 'gstr 3b filing', 'monthly gst return filing charges'],
-    relatedGuides: ['gst-return-filing-guide', 'itc-reconciliation'], relatedCalculators: ['gst'],
+    relatedGuides: ['gst-return-filing-guide', 'gst-rates-2026'], relatedCalculators: ['gst'],
+    details: [{ heading: 'Why GSTR-1 has to be right first', text: 'From the July 2025 period, the tax liability in GSTR-3B Table 3.1 is filled from GSTR-1 and cannot be edited. A wrong sales figure has to be corrected through GSTR-1A before GSTR-3B is filed, or it flows straight into the tax you pay.' }, { heading: 'How we protect your input tax credit', text: 'Credit is allowed only for invoices that appear in your GSTR-2B. Before each GSTR-3B we action supplier invoices in IMS, compare 2B with your purchase register, and flag vendors who have not uploaded, so you neither lose credit nor claim credit that later turns into a notice.' }],
+    dateModified: '2026-12-05'
   },
   {
     slug: 'gst-qrmp', category: 'gst', name: 'GSTR-1 and GSTR-3B Quarterly (QRMP)', whoFor: 'Turnover up to ₹5 crore opting for quarterly returns',
     shortDesc: 'Quarterly GSTR-1 and 3B plus monthly PMT-06 tax payment and optional IFF for B2B invoices.',
-    longDesc: 'Under the Quarterly Return Monthly Payment scheme you file twice a quarter but pay monthly. We compute PMT-06, upload B2B invoices through IFF so your buyers get credit on time, and file the quarterly returns.',
+    longDesc: 'Under the Quarterly Return Monthly Payment scheme, taxpayers with turnover up to ₹5 crore file GSTR-1 and GSTR-3B once a quarter but pay tax every month. We compute and pay the first two months through PMT-06 by the 25th, upload B2B invoices through IFF so your buyers get credit on time, and file the quarterly returns.',
     unit: 'quarter', mrp: 2499, price: 1999,
     includes: ['Monthly PMT-06 computation', 'Optional IFF uploads for B2B invoices', 'Quarterly GSTR-1 and 3B', 'ITC reconciliation'],
-    documents: ['Sales and purchase registers', 'GST portal access'], turnaroundDays: 'Before each due date', faqs: [],
+    documents: ['Sales and purchase registers', 'GST portal access'], turnaroundDays: 'Before each due date', faqs: [{ q: 'Is QRMP right for my business?', a: 'It suits businesses with turnover up to ₹5 crore that want fewer filings. If your buyers are businesses that need credit every month, use IFF to upload their invoices monthly.' }, { q: 'What is IFF?', a: 'The Invoice Furnishing Facility lets QRMP taxpayers upload B2B invoices for the first two months of a quarter by the 13th, so buyers see them in GSTR-2B without waiting for the quarterly return.' }],
     keywords: ['qrmp scheme filing', 'quarterly gst return'], relatedGuides: ['gst-return-filing-guide'], relatedCalculators: ['gst'],
+    details: [{ heading: 'How the monthly payment works', text: 'For the first two months of each quarter, tax is paid through PMT-06 by the 25th of the next month. You can pay a fixed sum worked out by the portal from the previous quarter, or the actual tax on that month\'s figures. The third month\'s tax is settled with the quarterly GSTR-3B.' }, { heading: 'Dates for Chandigarh, Punjab and Haryana', text: 'Quarterly GSTR-1 is due on the 13th after the quarter. Quarterly GSTR-3B is due on the 24th after the quarter for taxpayers in Chandigarh, Punjab, Haryana and the other northern and eastern states, and on the 22nd in the western and southern states.' }],
+    dateModified: '2026-12-05'
   },
   {
     slug: 'gst-cmp08', category: 'gst', name: 'CMP-08 for Composition Dealers', whoFor: 'Composition scheme taxpayers',
     shortDesc: 'Quarterly statement-cum-challan at 1%, 5% or 6% of turnover, filed by the 18th.',
-    longDesc: 'Composition dealers pay tax quarterly through CMP-08 and file GSTR-4 annually. We compute turnover-based tax and file on time.',
+    longDesc: 'Composition dealers pay tax at a flat rate on turnover instead of charging GST. Each quarter they file CMP-08, the statement-cum-challan, by the 18th of the month after the quarter, and once a year GSTR-4. We compute the tax on turnover, include any reverse charge liability, and file on time.',
     unit: 'quarter', mrp: 1199, price: 999,
     includes: ['Turnover-based tax computation', 'CMP-08 filing by the 18th', 'Reverse charge inclusion'],
-    documents: ['Sales summary', 'GST portal access'], turnaroundDays: 'Before the due date', faqs: [],
-    keywords: ['cmp 08 filing', 'composition scheme gst return'], relatedGuides: ['gst-composition-scheme'], relatedCalculators: ['gst'],
+    documents: ['Sales summary', 'GST portal access'], turnaroundDays: 'Before the due date', faqs: [{ q: 'When is CMP-08 due?', a: 'By 18 July, 18 October, 18 January and 18 April for the four quarters.' }, { q: 'Can a composition dealer collect GST from customers?', a: 'No. A composition dealer issues a bill of supply, not a tax invoice, and pays the composition tax out of its own pocket.' }],
+    keywords: ['cmp 08 filing', 'composition scheme gst return'], relatedGuides: ['gst-return-filing-guide', 'gst-rates-2026'], relatedCalculators: ['gst'],
+    details: [{ heading: 'Who can use the composition scheme', text: 'Manufacturers and traders with turnover up to ₹1.5 crore (₹75 lakh in some special category states) can opt in at 1% of turnover, restaurants at 5%, and service providers with turnover up to ₹50 lakh at 6%. Composition dealers cannot claim input tax credit, cannot charge GST on their bill of supply, and cannot make inter-state sales of goods or sell goods through e-commerce operators.' }, { heading: 'What CMP-08 contains', text: 'Outward turnover for the quarter, inward supplies on which tax is payable under reverse charge, and the tax on both. The tax is paid with the statement, so the cash has to be in the electronic cash ledger before filing.' }],
+    dateModified: '2026-12-05'
   },
   {
     slug: 'gst-annual-9', category: 'gst', name: 'GSTR-9 Annual Return', whoFor: 'Turnover above ₹2 crore, or voluntary filing',
     shortDesc: 'Consolidated annual return reconciled with books, GSTR-1 and GSTR-3B, due 31 December.',
-    longDesc: 'The annual return reconciles every monthly filing with your books. We prepare the turnover, ITC and tax paid tables, identify differences and file with explanations.',
+    longDesc: 'The annual return reconciles every monthly or quarterly filing with your books. For FY 2025-26 it is due on 31 December 2026, and it is the first year with the new tables and with rates split at 22 September 2025. We reconcile the year in two halves, prepare the turnover, credit and tax paid tables, settle any shortfall through DRC-03, and file.',
     unit: 'one_time', mrp: 6999, price: 5999,
     includes: ['Reconciliation of GSTR-1, 3B and books', 'ITC and RCM tables', 'HSN summary', 'Filing by 31 December'],
-    documents: ['All monthly returns', 'Audited or compiled financials', 'Purchase and sales registers'], turnaroundDays: '5 to 7 business days', faqs: [],
-    keywords: ['gstr 9 filing', 'gst annual return'], relatedGuides: ['gstr-9-annual-return'], relatedCalculators: [],
+    documents: ['All monthly returns', 'Audited or compiled financials', 'Purchase and sales registers'], turnaroundDays: '5 to 7 business days', faqs: [{ q: 'Is GSTR-9 mandatory?', a: 'Above ₹2 crore aggregate turnover, yes. Up to ₹2 crore it is optional for FY 2025-26.' }, { q: 'What is the GSTR-9 late fee?', a: '₹50 a day up to ₹5 crore turnover and ₹100 a day from ₹5 crore to ₹20 crore, both capped at 0.04% of turnover; ₹200 a day above ₹20 crore, capped at 0.5%.' }],
+    keywords: ['gstr 9 filing', 'gst annual return'], relatedGuides: ['gstr-9-fy-2025-26', 'gst-return-filing-guide'], relatedCalculators: [],
+    details: [{ heading: 'What is new for FY 2025-26', text: 'Table 8A now comes from the Invoice Management System, Table 8H1 captures import credit taken in the following year, Tables 6A1 and 6H show credit of earlier years and reclaims, and rate-wise tables are split at 22 September 2025, when GST moved to 5%, 18% and 40%.' }, { heading: 'Why it cannot be rushed', text: 'GSTR-9 cannot be revised after filing, and input tax credit for FY 2025-26 can no longer be added: that window closed on 30 November 2026. Differences between books and returns have to be explained or settled before you submit.' }],
+    dateModified: '2026-12-05'
   },
   {
     slug: 'gst-9c', category: 'gst', name: 'GSTR-9C Reconciliation Statement', whoFor: 'Turnover above ₹5 crore',
     shortDesc: 'Self-certified reconciliation of audited financials with GSTR-9.',
-    longDesc: 'GSTR-9C reconciles turnover, tax paid and ITC per audited financial statements with the annual return. Prepared by a qualified professional and filed with GSTR-9.',
+    longDesc: 'GSTR-9C reconciles turnover, tax paid and input tax credit in your audited financial statements with the annual return. It is required where aggregate turnover exceeds ₹5 crore, is self-certified by the taxpayer, and is filed with GSTR-9 by 31 December. We prepare the reconciliation from the audited accounts and explain every difference.',
     unit: 'one_time', mrp: 9999, price: 8999,
     includes: ['Turnover and tax reconciliation', 'ITC reconciliation with financials', 'Self-certification support', 'Filing with GSTR-9'],
-    documents: ['Audited financial statements', 'GSTR-9 working', 'Trial balance'], turnaroundDays: '7 business days', faqs: [],
-    keywords: ['gstr 9c filing'], relatedGuides: ['gstr-9-annual-return'], relatedCalculators: [],
+    documents: ['Audited financial statements', 'GSTR-9 working', 'Trial balance'], turnaroundDays: '7 business days', faqs: [{ q: 'Who must file GSTR-9C?', a: 'Registered taxpayers with aggregate turnover above ₹5 crore in the financial year.' }, { q: 'Does GSTR-9C need audited accounts?', a: 'Yes. It reconciles the audited financial statements with GSTR-9, so the accounts should be finalised first.' }],
+    keywords: ['gstr 9c filing'], relatedGuides: ['gstr-9-fy-2025-26'], relatedCalculators: [],
+    details: [{ heading: 'What the reconciliation covers', text: 'Turnover in the financial statements against turnover declared in GSTR-9, with each difference explained: unbilled revenue, credit notes, deemed supplies, and supplies between branches. Then tax paid, and input tax credit claimed against the expenses in the books.' }, { heading: 'Self-certified since FY 2020-21', text: 'GSTR-9C no longer needs a separate auditor\'s certificate. The taxpayer certifies it, so the working papers behind each figure matter if the department asks.' }],
+    dateModified: '2026-12-05'
   },
   {
     slug: 'gst-4', category: 'gst', name: 'GSTR-4 Annual Return (Composition)', whoFor: 'Composition dealers, due 30 June',
     shortDesc: 'Annual return for composition taxpayers summarising CMP-08 payments.',
-    longDesc: 'Annual consolidation of quarterly CMP-08 statements with inward supplies detail. Due 30 June after the financial year.',
+    longDesc: 'GSTR-4 is the annual return for composition taxpayers. It summarises the four quarterly CMP-08 statements, adds the year\'s inward supplies, and is due on 30 June after the financial year. We consolidate the year, reconcile tax paid through CMP-08, and file on time.',
     unit: 'one_time', mrp: 2999, price: 2499,
-    includes: ['CMP-08 consolidation', 'Inward supply detail', 'Filing by 30 June'], documents: ['CMP-08 filings', 'Purchase summary'], turnaroundDays: '3 business days', faqs: [],
-    keywords: ['gstr 4 filing'], relatedGuides: ['gst-composition-scheme'], relatedCalculators: [],
+    includes: ['CMP-08 consolidation', 'Inward supply detail', 'Filing by 30 June'], documents: ['CMP-08 filings', 'Purchase summary'], turnaroundDays: '3 business days', faqs: [{ q: 'What is the due date for GSTR-4?', a: '30 June after the end of the financial year, so 30 June 2027 for FY 2026-27.' }, { q: 'Do I need GSTR-9 as well?', a: 'No. Composition taxpayers file GSTR-4 as their annual return, not GSTR-9.' }],
+    keywords: ['gstr 4 filing'], relatedGuides: ['gst-return-filing-guide'], relatedCalculators: [],
+    details: [{ heading: 'What goes into GSTR-4', text: 'Outward turnover and composition tax for the year, which should agree with the CMP-08 statements already filed; inward supplies from registered and unregistered suppliers; tax under reverse charge; and any difference to pay with interest.' }, { heading: 'If you left the scheme during the year', text: 'A taxpayer who opted out of composition still files GSTR-4 for the part of the year spent in the scheme, alongside regular returns for the rest.' }],
+    dateModified: '2026-12-05'
   },
   {
     slug: 'gst-10', category: 'gst', name: 'GSTR-10 Final Return', whoFor: 'Cancelled or surrendered GST registration',
     shortDesc: 'Final return within 3 months of cancellation with stock and ITC reversal.',
-    longDesc: 'When registration is cancelled, GSTR-10 must be filed within three months declaring closing stock and reversing ITC. We also handle the cancellation application itself if needed.',
+    longDesc: 'When a GST registration is cancelled, whether you surrendered it or the officer cancelled it, a final return in GSTR-10 is due within three months of the date of cancellation or the date of the cancellation order, whichever is later. It declares the stock held on the day before cancellation and pays tax equal to the input tax credit on it. We file the cancellation if needed and then the final return.',
     unit: 'one_time', mrp: 2499, price: 1999,
-    includes: ['Cancellation application (if not yet filed)', 'Closing stock and ITC reversal', 'GSTR-10 filing'], documents: ['Cancellation order', 'Closing stock detail'], turnaroundDays: '3 business days', faqs: [],
-    keywords: ['gstr 10 final return', 'gst cancellation'], relatedGuides: [], relatedCalculators: [],
+    includes: ['Cancellation application (if not yet filed)', 'Closing stock and ITC reversal', 'GSTR-10 filing'], documents: ['Cancellation order', 'Closing stock detail'], turnaroundDays: '3 business days', faqs: [{ q: 'Who has to file GSTR-10?', a: 'Every taxpayer whose GST registration has been cancelled, except input service distributors, non-resident taxable persons and those deducting or collecting tax at source.' }, { q: 'Is GSTR-10 needed if I had no stock?', a: 'Yes. File it showing nil stock to close the registration properly.' }],
+    keywords: ['gstr 10 final return', 'gst cancellation'], relatedGuides: ['gst-registration-guide'], relatedCalculators: [],
+    details: [{ heading: 'Tax on closing stock', text: 'Stock of inputs, semi-finished and finished goods, and capital goods held on the day before cancellation carries input tax credit that has to be paid back. The amount is worked out from the purchase invoices, or the market value if invoices are missing, and is paid with GSTR-10.' }, { heading: 'What happens if it is not filed', text: 'The officer issues a notice and can pass an order assessing the tax, and a late fee applies. Filing on time closes the registration cleanly.' }],
+    dateModified: '2026-12-05'
   },
   {
     slug: 'gst-itc-reconciliation', category: 'gst', name: 'ITC Reconciliation (Annual)', whoFor: 'Businesses with large purchase volumes or ITC mismatch notices',
     shortDesc: 'Full-year GSTR-2B versus books versus 3B reconciliation with vendor follow-up list.',
-    longDesc: 'Identifies ITC claimed but not reflected in 2B, invoices in 2B not booked, and vendors who have not filed. Produces a follow-up list and the reversal or reclaim entries needed before GSTR-9.',
+    longDesc: 'A full-year match of input tax credit across your books, GSTR-2B and GSTR-3B. It finds credit claimed but not in 2B, invoices in 2B never booked, suppliers who have not filed, and credit that should have been reversed. You get a supplier follow-up list and the reversal or reclaim entries to make before the annual return.',
     unit: 'year', mrp: 5999, price: 4999,
-    includes: ['12-month 2B versus books matching', 'Vendor default list', 'Reversal and reclaim schedule', 'Report for GSTR-9'], documents: ['Purchase register', 'GSTR-2B downloads', 'GSTR-3B filings'], turnaroundDays: '5 business days', faqs: [],
-    keywords: ['itc reconciliation', 'gstr 2b reconciliation'], relatedGuides: ['itc-reconciliation'], relatedCalculators: [],
+    includes: ['12-month 2B versus books matching', 'Vendor default list', 'Reversal and reclaim schedule', 'Report for GSTR-9'], documents: ['Purchase register', 'GSTR-2B downloads', 'GSTR-3B filings'], turnaroundDays: '5 business days', faqs: [{ q: 'What is the last date to claim missed ITC?', a: '30 November after the end of the year, or the date of filing the annual return if earlier. For FY 2025-26 that date has passed; for FY 2026-27 it is 30 November 2027.' }, { q: 'How often should ITC be reconciled?', a: 'Every month before GSTR-3B, with a full-year reconciliation before the annual return.' }],
+    keywords: ['itc reconciliation', 'gstr 2b reconciliation'], relatedGuides: ['gst-return-filing-guide', 'gstr-9-fy-2025-26'], relatedCalculators: [],
+    details: [{ heading: 'Why mismatches turn into notices', text: 'Credit is allowed only on invoices that appear in GSTR-2B. If credit claimed in GSTR-3B exceeds what 2B supports beyond the tolerance, the portal issues an intimation in DRC-01C under rule 88D and blocks further filing until it is explained or paid.' }, { heading: 'Reversals people miss', text: 'Credit on blocked items under section 17(5), such as most motor vehicles, food and personal use; credit where the supplier is not paid within 180 days, which must be reversed under rule 37 and can be reclaimed on payment; and credit on exempt supplies under rules 42 and 43.' }],
+    dateModified: '2026-12-05'
   },
   {
     slug: 'gst-amendment', category: 'gst', name: 'GST Amendment', whoFor: 'Change of address, partners, trade name, bank or business type',
     shortDesc: 'Core and non-core field amendments with supporting documents.',
-    longDesc: 'Core field changes (name, address, partners) require officer approval; non-core changes are auto-approved. We prepare and file both with the right documents.',
+    longDesc: 'Changes to your GST registration have to be applied for within 15 days of the change, in REG-14. Core fields, such as the legal or trade name, the principal place of business and partners or directors, need the officer\'s approval. Other fields, such as bank account, contact details and goods or services dealt in, are updated without approval. We prepare the documents and follow up until it is approved.',
     unit: 'one_time', mrp: 1199, price: 999,
-    includes: ['Core or non-core amendment filing', 'Document preparation', 'Follow-up until approval'], documents: ['Proof of the change'], turnaroundDays: '2 to 7 business days', faqs: [],
-    keywords: ['gst amendment'], relatedGuides: [], relatedCalculators: [],
+    includes: ['Core or non-core amendment filing', 'Document preparation', 'Follow-up until approval'], documents: ['Proof of the change'], turnaroundDays: '2 to 7 business days', faqs: [{ q: 'How long does a GST amendment take?', a: 'Fields that do not need approval are updated immediately. Core field changes are usually approved within 15 working days, unless the officer asks for more documents.' }, { q: 'Is there a fee for amending GST registration?', a: 'The government charges no fee. Our fee covers preparation, filing and follow-up.' }],
+    keywords: ['gst amendment'], relatedGuides: ['gst-registration-guide'], relatedCalculators: [],
+    details: [{ heading: 'Changes that need a new registration', text: 'A change of PAN, for example when a proprietorship becomes a company or a partnership becomes an LLP, cannot be made by amendment. It needs a fresh registration, with the old one cancelled and its credit transferred.' }, { heading: 'Adding a branch or godown', text: 'An additional place of business in the same state is added by amendment. A place of business in another state needs a separate registration in that state.' }],
+    dateModified: '2026-12-05'
   },
   // TDS
   {

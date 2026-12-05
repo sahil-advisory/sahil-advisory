@@ -22,7 +22,7 @@ export const guide: Guide = {
   excerpt:
     'Everything a new business needs before applying for a GSTIN: thresholds, mandatory registration cases, documents by entity type, the portal process with Aadhaar authentication, timelines, composition scheme and what non-registration costs.',
   datePublished: '2026-09-06',
-  dateModified: '2026-11-16',
+  dateModified: '2026-12-05',
   readMinutes: 11,
   sections: [
     {
@@ -199,6 +199,7 @@ export const guide: Guide = {
         { label: 'Composition is cheaper only if prices stay GST-inclusive; here regular scheme wins by', value: '₹8,00,000', strong: true },
       ],
     },
+    { type: 'service-card', serviceSlug: 'gst-cmp08', text: 'Opted for composition? We compute and file CMP-08 every quarter by the 18th.' },
     { type: 'heading', text: 'Voluntary registration: pros and cons', id: 'voluntary-registration' },
     {
       type: 'paragraph',
@@ -241,6 +242,7 @@ export const guide: Guide = {
       type: 'paragraph',
       text: 'The tax cannot be recovered from customers after the event, so the entire amount comes out of your margin. Applying within 30 days of crossing the threshold avoids all of it.',
     },
+    { type: 'service-card', serviceSlug: 'gst-amendment', text: 'Changed address, partners or business name? We file the amendment and follow up until it is approved.' },
     { type: 'heading', text: 'What to do next', id: 'what-to-do-next' },
     {
       type: 'paragraph',

@@ -22,7 +22,7 @@ export const guide: Guide = {
   excerpt:
     'A plain-language map of GST returns for regular, QRMP and composition taxpayers: what to file, the due dates, how IMS and GSTR-2B decide your input tax credit, and what late filing costs.',
   datePublished: '2026-09-06',
-  dateModified: '2026-12-01',
+  dateModified: '2026-12-05',
   readMinutes: 11,
   sections: [
     {
@@ -136,6 +136,7 @@ export const guide: Guide = {
       type: 'paragraph',
       text: 'Use the IFF if your B2B customers need credit every month. Without it, a buyer who purchased from you in April sees the invoice in GSTR-2B only after your quarterly GSTR-1 in July. Larger buyers often insist on monthly IFF uploads from QRMP vendors for this reason.',
     },
+    { type: 'service-card', serviceSlug: 'gst-qrmp', text: 'Quarterly GSTR-1 and GSTR-3B with monthly PMT-06 payments and IFF uploads, filed before each due date.' },
     { type: 'heading', text: 'IMS and GSTR-2B: how your input tax credit is decided', id: 'ims-and-2b' },
     {
       type: 'paragraph',
@@ -167,6 +168,7 @@ export const guide: Guide = {
       type: 'paragraph',
       text: 'Credit claimed in 3B but missing from 2B is the single largest source of GST notices in ASMT-10 and DRC-01C. Reversal with 18% interest, or 24% where the excess credit was utilised, is the usual outcome. A monthly 2B versus books matching exercise costs far less than that.',
     },
+    { type: 'service-card', serviceSlug: 'gst-itc-reconciliation', text: 'A full-year match of your credit across books, GSTR-2B and GSTR-3B, with a supplier follow-up list.' },
     { type: 'heading', text: 'Late fees, interest and what happens if you stop filing', id: 'late-fees-and-interest' },
     {
       type: 'paragraph',
@@ -208,6 +210,7 @@ export const guide: Guide = {
       serviceSlug: 'gst-monthly',
       text: 'Monthly GSTR-1 and GSTR-3B with IMS actioning and a GSTR-2B match before every filing, so you claim the credit you are entitled to and nothing that will bounce back as a notice.',
     },
+    { type: 'service-card', serviceSlug: 'gst-nil-return', text: 'No activity this period? We file nil GSTR-1 and GSTR-3B free so your GSTIN stays active.' },
     { type: 'heading', text: 'GSTR-9 and GSTR-9C: the annual returns', id: 'annual-returns' },
     {
       type: 'paragraph',
@@ -232,6 +235,7 @@ export const guide: Guide = {
       type: 'paragraph',
       text: 'GSTR-9 for FY 2025-26 has new tables. Table 8A now draws on IMS, Table 8H1 captures import ITC taken in the following year, Tables 6A1 and 6H report ITC of earlier years and reclaims, and the rate-wise tables are split at 22 September 2025, when GST moved to 5%, 18% and 40%. Plan the reconciliation in two halves for that reason.',
     },
+    { type: 'service-card', serviceSlug: 'gst-annual-9', text: 'GSTR-9 for FY 2025-26 reconciled in two halves and filed before 31 December.' },
     { type: 'heading', text: 'A monthly filing checklist', id: 'monthly-checklist' },
     {
       type: 'list',

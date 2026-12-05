@@ -59,7 +59,10 @@ export default async function SkuPage({ params }: { params: Promise<Params> }) {
   const guides = GUIDES.filter((g) => s.relatedGuides?.includes(g.slug)).slice(0, 3)
   const calcs = LIVE_CALCULATORS.filter((x) => s.relatedCalculators?.includes(x.slug))
   const deadlines = deadlineItems(c.deadlineKeys).slice(0, 2)
-  const faqs = [...s.faqs, ...c.faqs.slice(0, 4)]
+  // Plan FAQs first. Category FAQs only top up plans with fewer than two of
+  // their own: repeating the same questions on every plan makes the pages
+  // look like copies and duplicates the FAQ markup.
+  const faqs = s.faqs.length >= 2 ? s.faqs : [...s.faqs, ...c.faqs.slice(0, 4 - s.faqs.length)]
   const wa = whatsappLink(`Hi, I want to get started with ${s.name}${s.price !== null && s.price > 0 ? ` (${s.priceFrom ? 'from ' : ''}₹${s.price.toLocaleString('en-IN')})` : ''}.`)
 
   const jsonLd = graph(
@@ -140,6 +143,19 @@ export default async function SkuPage({ params }: { params: Promise<Params> }) {
       <TrustStrip items={c.trust} />
 
       <PlanDetails service={s} approvalNote={c.approvalNote} />
+
+      {s.details && s.details.length > 0 && (
+        <Container className="py-16 lg:py-20">
+          <div className="grid gap-10 lg:grid-cols-2">
+            {s.details.map((d) => (
+              <section key={d.heading}>
+                <h2 className="text-2xl font-extrabold tracking-tight text-navy-900">{d.heading}</h2>
+                <p className="mt-3 leading-relaxed text-text-2">{d.text}</p>
+              </section>
+            ))}
+          </div>
+        </Container>
+      )}
 
       <section className="bg-bg-alt py-16 lg:py-20">
         <Container>
