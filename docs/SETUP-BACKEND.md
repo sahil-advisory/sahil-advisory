@@ -25,10 +25,10 @@ still sees success. Verified against a real Postgres and a broken connection.
 
 Carries the lead alerts and the sign-in links. Brevo's free plan sends 300
 emails a day and, unlike Resend, can send from a **verified sender address**
-without owning a domain, so sahiladvisory1@gmail.com works as the sender
+without owning a domain, so sahiladvisorytax@gmail.com works as the sender
 from day one.
 
-1. Sign up at brevo.com with sahiladvisory1@gmail.com.
+1. Sign up at brevo.com with sahiladvisorytax@gmail.com.
 2. **Senders, Domains & Dedicated IPs**, then **Senders**, **Add a sender**.
    Enter the Gmail address, then click the confirmation link Brevo emails to
    it. The sender must show as verified.
@@ -38,9 +38,9 @@ from day one.
 
 ```
 BREVO_API_KEY=xkeysib-...
-EMAIL_FROM=sahiladvisory1@gmail.com
+EMAIL_FROM=sahiladvisorytax@gmail.com
 EMAIL_FROM_NAME=Sahil Advisory
-LEADS_TO_EMAIL=sahiladvisory1@gmail.com,sahiladvisorytax@gmail.com
+LEADS_TO_EMAIL=sahiladvisorytax@gmail.com
 ```
 
 `LEADS_TO_EMAIL` takes several addresses separated by commas.

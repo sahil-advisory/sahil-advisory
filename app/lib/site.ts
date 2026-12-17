@@ -30,7 +30,7 @@ export const SITE = {
   phoneDisplay: '+91 78884 12302',
   phoneE164: '+917888412302',
   whatsappNumber: '917888412302',
-  email: 'sahiladvisory1@gmail.com',
+  email: 'sahiladvisorytax@gmail.com',
   hours: 'Mon to Sat, 10 AM to 7 PM IST',
   openingHours: 'Mo-Sa 10:00-19:00',
   address: {
