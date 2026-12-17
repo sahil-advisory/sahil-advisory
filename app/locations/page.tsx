@@ -10,23 +10,23 @@ import CallbackForm from '@/app/components/CallbackForm'
 import { Container, Breadcrumbs, SectionHeading, FaqAccordion } from '@/app/components/ui'
 
 const PATH = '/locations'
-const DESCRIPTION = 'Tax, GST, audit and bank loan services across Chandigarh, Panchkula, Mohali and Zirakpur, and for industrial units in Baddi, Nalagarh, Parwanoo, Kala Amb, Derabassi and Barwala.'
+const DESCRIPTION = 'Tax, GST, audit and loan services across the Tricity, Zirakpur, Kharar and Pinjore, and for units in Baddi, Nalagarh, Paonta Sahib, Derabassi, Rajpura and Ambala.'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Areas We Serve: Tricity and Nearby Industrial Belts',
   description: DESCRIPTION,
   path: PATH,
-  keywords: ['ca near me chandigarh', 'ca in baddi', 'gst consultant tricity', 'cost accountant himachal', 'tax consultant zirakpur'],
+  keywords: ['ca near me chandigarh', 'ca in baddi', 'ca in ambala', 'gst consultant tricity', 'cost accountant himachal', 'tax consultant zirakpur', 'tax consultant kharar'],
 })
 
 const FAQS = [
   { q: 'Where are your offices?', a: 'Sector 63, Chandigarh and Sector 12, Panchkula. Meetings at both are by appointment. Every other area on this page is served from these two offices and online.' },
-  { q: 'Do you work with units in Himachal Pradesh?', a: 'Yes. We handle GST, cost audit, accounting and bank loan reports for units in Baddi, Nalagarh, Parwanoo and Kala Amb. Himachal is a separate GST state, code 02, so most of their sales to the Tricity carry IGST.' },
+  { q: 'Do you work with units in Himachal Pradesh?', a: 'Yes. We handle GST, cost audit, accounting and bank loan reports for units in Baddi, Nalagarh, Parwanoo, Kala Amb and Paonta Sahib. Himachal is a separate GST state, code 02, so most of their sales to the Tricity carry IGST.' },
   { q: 'Can you work with a client outside these areas?', a: 'Yes. Returns, books and reports are handled online through WhatsApp and the client dashboard, so clients anywhere in India and NRIs abroad work with us the same way.' },
 ]
 
 const GROUPS: { id: 'tricity' | 'industrial'; title: string; desc: string }[] = [
-  { id: 'tricity', title: 'Chandigarh Tricity', desc: 'ITR, GST, TDS, accounting and registrations for families, professionals and businesses.' },
+  { id: 'tricity', title: 'Chandigarh Tricity and nearby towns', desc: 'ITR, GST, TDS, accounting and registrations for families, professionals and businesses.' },
   { id: 'industrial', title: 'Industrial belts nearby', desc: 'GST and job work, cost audit, statutory and tax audit coordination, payroll and bank limits for manufacturing units.' },
 ]
 
