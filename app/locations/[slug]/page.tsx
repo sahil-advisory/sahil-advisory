@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { MapPin, Phone } from 'lucide-react'
 import { buildMetadata, breadcrumbJsonLd, graph, webPageJsonLd, ORG_ID } from '@/app/lib/seo'
 import { BASE_URL, SITE, whatsappLink } from '@/app/lib/site'
-import { LOCATIONS, getLocation, locationPath } from '@/app/lib/locations'
+import { LOCATIONS, getLocation, locationPath, locationH1 } from '@/app/lib/locations'
 import { getService } from '@/app/lib/services'
 import { REVIEWER } from '@/app/lib/experts'
 import JsonLd from '@/app/components/JsonLd'
@@ -24,7 +24,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params
   const l = getLocation(slug)
   if (!l) return {}
-  return buildMetadata({ title: l.metaTitle, description: l.metaDescription, path: locationPath(l), keywords: [`tax consultant in ${l.city.toLowerCase()}`, `itr filing ${l.city.toLowerCase()}`, `gst consultant ${l.city.toLowerCase()}`, `cost accountant ${l.city.toLowerCase()}`] })
+  const c = l.city.toLowerCase()
+  const keywords = l.group === 'industrial'
+    ? [`ca in ${c}`, `chartered accountant in ${c}`, `cost accountant in ${c}`, `gst consultant ${c}`, `cost audit ${c}`, `cma report ${c}`]
+    : [`tax consultant in ${c}`, `itr filing ${c}`, `gst consultant ${c}`, `ca in ${c}`, `cost accountant ${c}`]
+  return buildMetadata({ title: l.metaTitle, description: l.metaDescription, path: locationPath(l), keywords })
 }
 
 export default async function LocationPage({ params }: { params: Promise<Params> }) {
@@ -33,19 +37,20 @@ export default async function LocationPage({ params }: { params: Promise<Params>
   if (!l) notFound()
   const path = locationPath(l)
   const services = l.serviceSlugs.map(getService).filter((s) => s !== undefined)
-  const others = LOCATIONS.filter((x) => x.slug !== l.slug)
-  const h1 = `Tax consultant ${l.slug === 'mohali' ? 'for' : 'in'} ${l.city}`
+  const nearby = l.nearby.map(getLocation).filter((x) => x !== undefined)
+  const h1 = locationH1(l)
+  const crumbs = [{ name: 'Areas we serve', path: '/locations' }, { name: l.city, path }]
 
   const jsonLd = graph(
     webPageJsonLd({ path, name: l.metaTitle, description: l.metaDescription }),
-    breadcrumbJsonLd([{ name: l.city, path }], path),
+    breadcrumbJsonLd(crumbs, path),
     {
       '@type': 'Service',
       '@id': `${BASE_URL}${path}#service`,
       name: h1,
-      serviceType: 'Tax and accounting services',
+      serviceType: l.group === 'industrial' ? 'GST, audit, cost audit and bank loan services' : 'Tax and accounting services',
       provider: { '@id': ORG_ID },
-      areaServed: { '@type': 'City', name: l.city },
+      areaServed: { '@type': l.group === 'industrial' ? 'Place' : 'City', name: l.city, containedInPlace: { '@type': 'State', name: l.region } },
       description: l.metaDescription,
     }
   )
@@ -55,7 +60,7 @@ export default async function LocationPage({ params }: { params: Promise<Params>
       <JsonLd data={jsonLd} />
       <FaqJsonLd faqs={l.faqs} />
       <Container className="py-8 lg:py-12">
-        <Breadcrumbs crumbs={[{ name: l.city, path }]} />
+        <Breadcrumbs crumbs={crumbs} />
         <div className="mt-6 grid items-start gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div>
             <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-navy-900 sm:text-5xl">{h1}</h1>
@@ -79,7 +84,7 @@ export default async function LocationPage({ params }: { params: Promise<Params>
             ))}
           </div>
           <aside className="space-y-6 lg:sticky lg:top-24">
-            <CallbackForm compact service={h1} title={`Get a callback in ${l.city}`} options={{ label: 'You need', values: ['ITR filing', 'GST', 'Accounting', 'Bank loan report', 'Registration', 'Notice reply'] }} />
+            <CallbackForm compact service={h1} title={`Get a callback in ${l.city}`} options={{ label: 'You need', values: l.callbackValues ?? ['ITR filing', 'GST', 'Accounting', 'Bank loan report', 'Registration', 'Notice reply'] }} />
             <ExpertCard expert={REVIEWER} compact />
           </aside>
         </div>
@@ -93,7 +98,7 @@ export default async function LocationPage({ params }: { params: Promise<Params>
 
         <div className="mt-16"><FaqAccordion faqs={l.faqs} title={`${l.city}: questions`} /></div>
         <p className="mt-8 text-sm text-text-2">
-          Also serving {others.map((o, i) => <span key={o.slug}>{i > 0 && ' and '}<Link href={locationPath(o)} className="font-semibold text-green-700 hover:underline">{o.city}</Link></span>)}, and clients across India online.
+          Nearby we also serve {nearby.map((o, i) => <span key={o.slug}>{i > 0 && (i === nearby.length - 1 ? ' and ' : ', ')}<Link href={locationPath(o)} className="font-semibold text-green-700 hover:underline">{o.city}</Link></span>)}. See <Link href="/locations" className="font-semibold text-green-700 hover:underline">all areas we serve</Link>, or work with us online from anywhere in India.
         </p>
         <div className="mt-16">
           <CtaBand title="Tell us what you need filed" desc="Message us on WhatsApp. We confirm the price and the documents before any work starts." primary={{ label: 'Start on WhatsApp', href: whatsappLink(`Hi, I am in ${l.city} and need help with `) }} />

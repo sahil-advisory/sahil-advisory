@@ -3,7 +3,7 @@ import { CATEGORIES, CATEGORY_PATH, SERVICES, servicePath } from './services'
 import { LIVE_CALCULATORS } from './calculators'
 import { DEADLINES } from './due-dates'
 import { GUIDES, CLUSTERS, guidesIn, guidePath } from './guides'
-import { LOCATIONS, locationPath } from './locations'
+import { LOCATIONS, LOCATIONS_DATE, locationPath } from './locations'
 import { publishedExperts } from './experts'
 import { REFERENCE, referencePath } from './reference'
 
@@ -44,6 +44,7 @@ export function sitemapEntries(section: SitemapSection): Entry[] {
         { url: u('/due-dates'), lastModified: STATIC_DATE, changeFrequency: 'weekly', priority: 0.8 },
         { url: u('/experts'), lastModified: STATIC_DATE, changeFrequency: 'monthly', priority: 0.6 },
         ...publishedExperts().map((e) => ({ url: u(`/experts/${e.slug}`), lastModified: STATIC_DATE, changeFrequency: 'monthly' as const, priority: 0.5 })),
+        { url: u('/locations'), lastModified: new Date(LOCATIONS_DATE), changeFrequency: 'monthly', priority: 0.8 },
         ...LOCATIONS.map((l) => ({ url: u(locationPath(l)), lastModified: new Date(l.dateModified), changeFrequency: 'monthly' as const, priority: 0.8 })),
         { url: u('/about'), lastModified: STATIC_DATE, changeFrequency: 'monthly', priority: 0.5 },
         { url: u('/contact'), lastModified: STATIC_DATE, changeFrequency: 'yearly', priority: 0.5 },

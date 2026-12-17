@@ -47,6 +47,8 @@ const company = [
   { label: 'Tax consultant in Chandigarh', href: '/locations/chandigarh' },
   { label: 'Tax consultant in Panchkula', href: '/locations/panchkula' },
   { label: 'Tax consultant for Mohali', href: '/locations/mohali' },
+  { label: 'CA and CMA for Baddi industries', href: '/locations/baddi' },
+  { label: 'All areas we serve', href: '/locations' },
   { label: 'Security and privacy', href: '/trust' },
 ]
 

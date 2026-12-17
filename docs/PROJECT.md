@@ -179,3 +179,9 @@ Tax math was checked against known values (₹12.75L salary is nil under the new
 regime; ₹13L pays exactly ₹26,000 through marginal relief; HRA takes the least
 of the three statutory limits). Re-run those checks after any edit to
 `app/lib/tax/`.
+
+## Industrial area pages (17 Dec 2026)
+
+`/locations` hub plus Baddi, Nalagarh, Parwanoo, Kala Amb (HP, GST 02), Derabassi/Lalru, Zirakpur (Punjab, 03) and Barwala (Haryana, 06). Entries carry `group`, `h1`, `nearby` and `callbackValues`. Facts used: HP professional tax repealed w.e.f. 1 Nov 2005; pharma is a regulated (Table A) cost-audit sector, records from ₹35 cr, audit at ₹50 cr overall and ₹25 cr product, micro/small exempt; ITC-04 half-yearly above ₹5 cr AATO (N/N 35/2021-CT). Drug licence plan is not listed on HP pages (plan covers Chandigarh, Punjab, Haryana only).
+
+Owner to confirm: the pages say audit and stock verification visits to the unit are planned with the engagement. Wave 2 candidates: Kharar, Rajpura, Pinjore/Kalka, Paonta Sahib, Ambala.
