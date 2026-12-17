@@ -37,6 +37,12 @@ export interface Service {
   // ISO date the page went live, for an honest sitemap lastmod. Omit for
   // pages that predate the field (they use STATIC_DATE).
   dateAdded?: string
+  // Plans in other categories shown first under 'Other plans', e.g. the
+  // annual ROC plan after incorporation.
+  relatedServices?: string[]
+  // Search title when the display name lacks the words people search for.
+  // Keep it within 60 characters; the brand suffix is added after it.
+  seoTitle?: string
   // Last substantive content edit; wins over dateAdded in the sitemap.
   dateModified?: string
   // Plan-specific explanation shown on the plan page. Each plan needs its own
@@ -842,16 +848,19 @@ export const SERVICES: Service[] = [
     slug: 'pvt-ltd-incorporation', category: 'registrations', name: 'Private Limited Company Incorporation', whoFor: 'Startups and businesses that will raise funds or issue ESOPs', shortDesc: 'SPICe+ incorporation with 2 DSCs, DIN, PAN, TAN, MOA/AOA. Government fees at actuals.',
     longDesc: 'Name reservation, SPICe+ filing, MOA and AOA drafting, DIN for two directors, PAN, TAN, EPFO and ESIC registration, and a post-incorporation compliance calendar. Government fees and stamp duty are charged at actuals with receipts.', unit: 'one_time', mrp: 7999, price: 6999, popular: true, priceNote: 'Includes 2 DSCs, 2 DINs, PAN and TAN. Government fees and stamp duty extra, at actuals.',
     includes: ['Name reservation (RUN / SPICe+ Part A)', 'MOA and AOA drafting', '2 DSCs and 2 DINs', 'PAN, TAN, EPFO, ESIC', 'Bank account opening support', 'First-year compliance calendar'], documents: ['PAN and Aadhaar of directors', 'Address proof of directors', 'Registered office proof and NOC', 'Photographs'], turnaroundDays: '7 to 12 business days', faqs: [], keywords: ['pvt ltd registration cost', 'private limited company registration'], relatedGuides: ['llp-vs-pvt-ltd', 'startup-compliance-calendar'], relatedCalculators: [],
+    relatedServices: ['roc-company-annual']
   },
   {
     slug: 'llp-incorporation', category: 'registrations', name: 'LLP Incorporation', whoFor: 'Professional partnerships and service businesses', shortDesc: 'FiLLiP filing, LLP agreement drafting, 2 DSCs, PAN and TAN.',
     longDesc: 'Name reservation, FiLLiP incorporation, LLP agreement drafting and Form 3 filing, DPINs for two partners, PAN and TAN. Government fees at actuals.', unit: 'one_time', mrp: 6999, price: 5999,
     includes: ['Name reservation', 'FiLLiP filing', 'LLP agreement and Form 3', '2 DSCs and DPINs', 'PAN and TAN'], documents: ['PAN and Aadhaar of partners', 'Address proofs', 'Registered office proof'], turnaroundDays: '7 to 12 business days', faqs: [], keywords: ['llp registration online', 'llp incorporation cost'], relatedGuides: ['llp-vs-pvt-ltd'], relatedCalculators: [],
+    relatedServices: ['roc-llp-annual']
   },
   {
     slug: 'opc-incorporation', category: 'registrations', name: 'One Person Company (OPC)', whoFor: 'Solo founders wanting limited liability', shortDesc: 'OPC incorporation with nominee, DSC, DIN, PAN and TAN.',
     longDesc: 'Single-member company with a nominee, giving limited liability and a corporate identity without a co-founder.', unit: 'one_time', mrp: 7999, price: 6999,
     includes: ['Name reservation', 'SPICe+ filing', 'Nominee consent', 'DSC, DIN, PAN, TAN'], documents: ['PAN and Aadhaar of member and nominee', 'Address proofs', 'Office proof'], turnaroundDays: '7 to 12 business days', faqs: [], keywords: ['opc registration'], relatedGuides: ['llp-vs-pvt-ltd'], relatedCalculators: [],
+    relatedServices: ['roc-company-annual']
   },
   {
     slug: 'partnership-deed', category: 'registrations', name: 'Partnership Firm Registration', whoFor: 'Two or more partners without limited liability', shortDesc: 'Deed drafting, stamping guidance, Registrar of Firms filing, PAN.',
@@ -946,6 +955,7 @@ export const SERVICES: Service[] = [
     ],
     keywords: ['statutory audit services', 'company audit', 'companies act audit', 'llp audit limit'],
     relatedGuides: ['llp-vs-pvt-ltd'], relatedCalculators: [],
+    relatedServices: ['roc-company-annual']
   },
   {
     slug: 'cost-audit-148', category: 'audit', name: 'Cost Records and Cost Audit (Section 148)', whoFor: 'Manufacturing and regulated sectors above prescribed limits',
@@ -1164,6 +1174,7 @@ export const SERVICES: Service[] = [
   // a practising CS, and the statutory audit only by a CA.
   {
     slug: 'roc-company-annual', category: 'roc', name: 'Annual ROC Compliance for Private Limited and OPC', whoFor: 'Private limited companies and OPCs, including those with little or no business',
+    seoTitle: 'ROC Annual Filing for Pvt Ltd: AOC-4, MGT-7 from ₹9,999',
     shortDesc: 'Board and AGM papers, AOC-4, MGT-7 or MGT-7A, ADT-1, DPT-3 and MSME-1 filed for the year, at one fixed annual fee.',
     longDesc: 'A company files with the Registrar every year whether or not it traded. We keep the minimum of four board meetings and the AGM documented, prepare the AGM notice and minutes, and file AOC-4 with the audited financial statements within 30 days of the AGM and MGT-7 or MGT-7A within 60 days. ADT-1 is filed when the auditor is appointed or reappointed, DPT-3 by 30 June and MSME-1 every half year where it applies. Our CMA certifies AOC-4 where certification is required.',
     unit: 'year', mrp: 14999, price: 9999, priceFrom: true, priceNote: 'Small companies and OPCs. Larger companies quoted after review. Government fees and the statutory audit are extra.',
@@ -1185,6 +1196,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'roc-llp-annual', category: 'roc', name: 'Annual LLP Compliance: Form 8 and Form 11', whoFor: 'Limited liability partnerships, including those with no business in the year',
+    seoTitle: 'LLP Annual Filing: Form 8 and Form 11 at ₹4,999 a Year',
     shortDesc: 'Form 11 annual return by 30 May and Form 8 statement of account and solvency by 30 October, filed at one fixed annual fee.',
     longDesc: 'Every LLP files two returns with the Registrar each year, even with no business. Form 11, the annual return with partner and contribution details, is due by 30 May. Form 8, the statement of account and solvency, is due by 30 October. We prepare both from your accounts, get them signed by the designated partners and file them, along with DIR-3 KYC for designated partners when it falls due.',
     unit: 'year', mrp: 6999, price: 4999, priceNote: 'Government fees and any audit are extra.',
@@ -1204,6 +1216,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'drug-licence', category: 'registrations', name: 'Drug Licence for Retail and Wholesale (Chemist Shop)', whoFor: 'Pharmacies, medical stores and drug distributors in Chandigarh, Punjab and Haryana',
+    seoTitle: 'Drug Licence in Chandigarh, Punjab, Haryana from ₹7,999',
     shortDesc: 'Retail or wholesale drug licence application on Form 19, with documents, site plan and inspection readiness.',
     longDesc: 'A chemist shop needs a retail drug licence, and a distributor a wholesale one, from the state drugs control department before selling any medicine. We check your premises and staff against the rules, prepare the Form 19 application with the site plan, ownership or rent proof and qualification documents, file it online, and get you ready for the drug inspector\'s visit. We follow up until the licence is issued.',
     unit: 'one_time', mrp: 9999, price: 7999, priceFrom: true, priceNote: 'Retail or wholesale. Both together ₹12,999. Government fee extra, ₹1,500 per licence form.',
@@ -1226,6 +1239,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'trademark-registration', category: 'registrations', name: 'Trademark Registration', whoFor: 'Businesses, startups and professionals protecting a brand name or logo',
+    seoTitle: 'Trademark Registration Online from ₹2,999 per Class',
     shortDesc: 'Trademark search, class selection and the TM-A application prepared for your brand, with follow-up through examination.',
     longDesc: 'We search the trademark register for similar marks, pick the right classes for what you sell, and prepare the TM-A application with the user affidavit and logo. The application is filed by you as the owner or by our empanelled advocate or registered trade marks agent, because the law lets only those people act for an applicant. Once filed you can use the TM symbol; the ® symbol may be used only after registration.',
     unit: 'one_time', mrp: 4999, price: 2999, priceNote: 'Per class. Government fee extra: ₹4,500 a class for individuals, startups and small enterprises, ₹9,000 for others.',

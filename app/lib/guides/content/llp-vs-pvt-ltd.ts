@@ -150,6 +150,8 @@ export const guide: Guide = {
       type: 'paragraph',
       text: 'A newly incorporated company must also file INC-20A declaring commencement of business within 180 days, before it can start operations or borrow. Every company and LLP needs Class 3 digital signatures for its signatories, renewed every two years.',
     },
+    { type: 'service-card', serviceSlug: 'roc-company-annual', text: 'Already a Private Limited or OPC? We file AOC-4, MGT-7 or MGT-7A, ADT-1 and DPT-3 every year at one fixed fee.' },
+    { type: 'service-card', serviceSlug: 'roc-llp-annual', text: 'Running an LLP? Form 11 by 30 May and Form 8 by 30 October, filed for ₹4,999 a year.' },
     { type: 'heading', text: 'Cost of setting up and running each structure', id: 'setup-cost' },
     {
       type: 'table',

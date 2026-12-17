@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   // Slicing the combined string left titles ending in "| from" or "| Fixed quote aft".
   const full = `${s.name} | ${priceTxt}`
   return buildMetadata({
-    title: full.length <= 60 ? full : s.name,
+    title: s.seoTitle ?? (full.length <= 60 ? full : s.name),
     // No manual slice here: buildMetadata clamps at a word boundary, and
     // slicing first can leave a dangling fragment such as a bare "10".
     description: `${s.shortDesc} ${s.whoFor}.`,
@@ -56,7 +56,8 @@ export default async function SkuPage({ params }: { params: Promise<Params> }) {
   if (!s || !c || s.category !== category) notFound()
   const path = servicePath(s)
   const catPath = CATEGORY_PATH[c.id]
-  const others = servicesIn(c.id).filter((x) => x.slug !== s.slug).slice(0, 3)
+  const related = (s.relatedServices ?? []).map(getService).filter((x) => x !== undefined)
+  const others = [...related, ...servicesIn(c.id).filter((x) => x.slug !== s.slug)].slice(0, 3)
   const guides = GUIDES.filter((g) => s.relatedGuides?.includes(g.slug)).slice(0, 3)
   const calcs = LIVE_CALCULATORS.filter((x) => s.relatedCalculators?.includes(x.slug))
   const deadlines = deadlineItems(c.deadlineKeys).slice(0, 2)
@@ -185,7 +186,7 @@ export default async function SkuPage({ params }: { params: Promise<Params> }) {
             <div className="mt-6"><ExpertCard expert={REVIEWER} compact /></div>
           </div>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">Other {midSentence(c.navLabel)} plans</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">{related.length > 0 ? "What you will need next" : `Other ${midSentence(c.navLabel)} plans`}</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {others.map((o) => (
                 <PlanCard key={o.slug} service={o} compact />
