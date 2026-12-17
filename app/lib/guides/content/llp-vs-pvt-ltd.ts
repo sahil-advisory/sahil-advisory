@@ -22,7 +22,7 @@ export const guide: Guide = {
   excerpt:
     'The structure you pick decides your tax rate, your audit burden, whether investors can put money in and how much you spend on compliance every year. This guide compares the four common options and recommends one for each type of founder.',
   datePublished: '2026-09-06',
-  dateModified: '2026-11-16',
+  dateModified: '2026-12-17',
   readMinutes: 12,
   sections: [
     {
@@ -136,7 +136,8 @@ export const guide: Guide = {
         ['30 May', '', 'Form 11 annual return', ''],
         ['30 June', '', '', 'DPT-3 return of deposits and loans'],
         ['31 August', 'Return for non-audit business or profession (ITR-3 or ITR-4)', 'Return for non-audit cases (ITR-5)', ''],
-        ['30 September', 'Tax audit report if applicable', 'DIR-3 KYC for designated partners', 'AGM by this date (not required for OPC); DIR-3 KYC for directors'],
+        ['30 June', '', 'DIR-3 KYC for designated partners, once every three years', 'DIR-3 KYC for directors, once every three years'],
+        ['30 September', 'Tax audit report if applicable', '', 'AGM by this date (not required for OPC)'],
         ['30 October', '', 'Form 8 statement of accounts', 'AOC-4 financial statements within 30 days of AGM'],
         ['31 October', 'Return for audit cases (ITR-3)', 'Return for audit cases (ITR-5)', 'Return with audited accounts (ITR-6)'],
         ['29 November', '', '', 'MGT-7 or MGT-7A annual return within 60 days of AGM'],
@@ -251,7 +252,7 @@ export const guide: Guide = {
     },
     {
       q: 'What are the annual compliances for a Private Limited company?',
-      a: 'At least four board meetings, an AGM by 30 September, AOC-4 within 30 days and MGT-7 within 60 days of the AGM, ADT-1 for auditor appointment, DPT-3 by 30 June, DIR-3 KYC by 30 September, statutory audit and the income tax return (ITR-6 for AY 2026-27) by 31 October, plus GST and TDS returns.',
+      a: 'At least four board meetings, an AGM by 30 September, AOC-4 within 30 days and MGT-7 within 60 days of the AGM, ADT-1 for auditor appointment, DPT-3 by 30 June, DIR-3 KYC once every three years by 30 June, statutory audit and the income tax return (ITR-6 for AY 2026-27) by 31 October, plus GST and TDS returns.',
     },
     {
       q: 'Which structure is best for a freelancer?',

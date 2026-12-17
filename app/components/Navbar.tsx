@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, ChevronDown, FileText, ReceiptIndianRupee, Percent, Building2, ScrollText, Headset, Calculator, BookOpen, CalendarClock, ClipboardCheck, BookOpenCheck, Landmark } from 'lucide-react'
+import { Menu, X, ChevronDown, FileText, ReceiptIndianRupee, Percent, Building2, ScrollText, Headset, Calculator, BookOpen, CalendarClock, ClipboardCheck, BookOpenCheck, Landmark, Briefcase } from 'lucide-react'
 import { SITE, WHATSAPP_DEFAULT } from '@/app/lib/site'
 import { track } from '@/app/lib/analytics'
 import { Logo } from './Logo'
@@ -66,8 +66,9 @@ const returns = [
   { label: 'Accounting', desc: 'Bookkeeping, payroll, virtual CFO, global', href: '/services/accounting', icon: BookOpenCheck },
 ]
 const business = [
-  { label: 'Registrations', desc: 'Pvt Ltd, LLP, MSME, IEC, DSC', href: '/services/registrations', icon: Building2 },
+  { label: 'Registrations', desc: 'Pvt Ltd, LLP, MSME, trademark, drug licence', href: '/services/registrations', icon: Building2 },
   { label: 'Audit', desc: '44AB tax audit, statutory, cost, internal', href: '/services/audit', icon: ClipboardCheck },
+  { label: 'ROC Compliance', desc: 'AOC-4, MGT-7, LLP Form 8 and 11', href: '/services/roc', icon: Briefcase },
   { label: 'Business Loans', desc: 'Working capital, term loan, BG, LC', href: '/services/loans', icon: Landmark },
   { label: 'Tax Notices', desc: 'Free triage, fixed-fee replies', href: '/services/notices', icon: ScrollText },
   { label: 'Consultation', desc: '30-min calls from ₹499', href: '/consult', icon: Headset },

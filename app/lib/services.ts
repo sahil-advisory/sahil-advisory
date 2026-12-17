@@ -2,7 +2,7 @@
 // through when it differs from "price". All prices are launch proposals
 // pending owner sign-off (see docs/PROJECT.md).
 
-export type ServiceCategoryId = 'itr' | 'gst' | 'tds' | 'registrations' | 'notices' | 'audit' | 'accounting' | 'loans'
+export type ServiceCategoryId = 'itr' | 'gst' | 'tds' | 'registrations' | 'notices' | 'audit' | 'accounting' | 'loans' | 'roc'
 export type Unit = 'one_time' | 'month' | 'quarter' | 'year' | 'session'
 
 export interface Faq {
@@ -236,7 +236,7 @@ export const CATEGORIES: ServiceCategory[] = [
     headline: 'Start and register your business',
     headlineEmphasis: 'without the paperwork headache.',
     intro:
-      'PAN, TAN, MSME, IEC, DSC, GST, Startup India, Private Limited, LLP, OPC, partnership deeds, and CMA project reports for bank loans. Government fees shown separately.',
+      'PAN, TAN, MSME, IEC, DSC, GST, Startup India, Private Limited, LLP, OPC, partnership deeds, trademarks, drug licences, and CMA project reports for bank loans. Government fees shown separately.',
     metaTitle: 'Business Registration Services | Pvt Ltd, LLP, MSME, IEC, GST',
     metaDescription:
       'Company and LLP incorporation, MSME Udyam, IEC, DSC, TAN, Startup India recognition and project reports for bank loans. Fixed professional fees, government fees at actuals, 3 to 15 day turnaround.',
@@ -260,6 +260,7 @@ export const CATEGORIES: ServiceCategory[] = [
       { q: 'What is a CMA report for a bank loan?', a: 'Credit Monitoring Arrangement data: a bank-prescribed set of financial statements and projections (operating statement, fund flow, working capital assessment, ratios) that banks require for working capital and term loans. Cost and Management Accountants prepare these routinely.' },
       { q: 'Do I need a DSC?', a: 'A Class 3 Digital Signature Certificate is required to sign company incorporation forms, GST returns for companies and LLPs, income tax returns for audit cases, and tenders on GeM.' },
     ],
+    approvalNote: 'Every application is shared with you for review before it is filed.',
     deadlineKeys: [],
     facts: [
       { label: 'Pvt Ltd or LLP', value: '7 to 12 days', hint: 'Working days, MCA dependent', icon: 'speed' },
@@ -457,6 +458,50 @@ export const CATEGORIES: ServiceCategory[] = [
     ],
     approvalNote: 'Proposal shared with you for review before it goes to any lender.',
     dateAdded: '2026-11-16',
+  },
+  {
+    id: 'roc',
+    name: 'Company and LLP Annual Compliance',
+    navLabel: 'ROC Compliance',
+    headline: 'Annual ROC filings,',
+    headlineEmphasis: 'done before the late fee starts.',
+    intro:
+      'Every private limited company, OPC and LLP files annual returns with the Registrar of Companies even in a year with no business. We draft the board and AGM papers, prepare and file AOC-4, MGT-7 or MGT-7A, ADT-1, DPT-3 and MSME-1 for companies, and Form 8 and Form 11 for LLPs, with a calendar so nothing is missed. The statutory audit is separate and is signed by an empanelled Chartered Accountant.',
+    metaTitle: 'ROC Annual Compliance for Pvt Ltd and LLP from ₹4,999',
+    metaDescription:
+      'Annual ROC filing for private limited companies, OPCs and LLPs: AOC-4, MGT-7, ADT-1, DPT-3, Form 8 and Form 11. Fixed yearly fee, filed before the late fee.',
+    keywords: ['roc annual compliance', 'roc filing for private limited company', 'aoc-4 mgt-7 filing', 'llp annual filing', 'form 8 form 11 llp', 'company annual compliance package'],
+    steps: [
+      { title: 'Compliance check', desc: 'Share the incorporation documents and last year\'s filings. We list what is due, what is pending and any late fee already running.', time: 'Within 1 working day' },
+      { title: 'Papers and accounts', desc: 'We draft board resolutions, the AGM notice and minutes, and collect the audited accounts from your auditor.', time: 'Through the year' },
+      { title: 'Filed and confirmed', desc: 'Forms are filed on the MCA portal with the challans, and you get the SRNs and a calendar for next year.', time: 'Before each due date' },
+    ],
+    personas: [
+      { title: 'Private Limited or OPC', forms: 'AOC-4, MGT-7/7A, ADT-1', desc: 'AGM by 30 September, financial statements and annual return after it.', slug: 'roc-company-annual' },
+      { title: 'Limited Liability Partnership', forms: 'Form 11, Form 8', desc: 'Annual return by 30 May, accounts and solvency by 30 October.', slug: 'roc-llp-annual' },
+    ],
+    trust: ['Filed before the due date', 'Who signs each form, stated upfront', 'Government fees at actuals', 'Calendar for the next year'],
+    finder: [
+      { label: 'Private Limited company', desc: 'AGM, AOC-4, MGT-7, ADT-1, DPT-3', slug: 'roc-company-annual' },
+      { label: 'One Person Company', desc: 'AOC-4 and MGT-7A', slug: 'roc-company-annual' },
+      { label: 'LLP', desc: 'Form 11 and Form 8', slug: 'roc-llp-annual' },
+    ],
+    faqs: [
+      { q: 'What are the annual ROC filings for a private limited company?', a: 'An AGM within six months of the year end (by 30 September), AOC-4 with the financial statements within 30 days of the AGM, MGT-7 or MGT-7A within 60 days of the AGM, ADT-1 when an auditor is appointed, DPT-3 by 30 June, and MSME-1 every half year if dues to micro or small suppliers are over 45 days old.' },
+      { q: 'What is the late fee for AOC-4 and MGT-7?', a: '₹100 a day for each form, with no upper limit. A year late on both costs over ₹70,000 in additional fees alone, which is why we file early.' },
+      { q: 'Is DIR-3 KYC still annual?', a: 'No. From 31 March 2026 each director files DIR-3 KYC once every three financial years, by 30 June. A change in mobile number, email or address must still be updated within 30 days.' },
+      { q: 'Who signs the forms?', a: 'Directors sign every form. AOC-4 is certified by a Chartered Accountant, Company Secretary or Cost Accountant in practice, which our CMA can do; small companies and OPCs do not need it certified. Where the law needs a practising Company Secretary, for MGT-7 of a company that is not small and has no company secretary of its own, or for MGT-8, we arrange one and tell you the cost first.' },
+      { q: 'Does the annual fee include the statutory audit?', a: 'No. Every company needs an audit, and it must be done and signed by a Chartered Accountant who is independent of the people keeping the books. We coordinate with your auditor, or an empanelled CA, and file what the audit produces.' },
+    ],
+    deadlineKeys: [],
+    facts: [
+      { label: 'AGM', value: 'By 30 September', hint: 'Six months from year end', icon: 'calendar' },
+      { label: 'Late fee', value: '₹100 a day per form', hint: 'No upper limit', icon: 'fee' },
+      { label: 'LLP returns', value: '30 May, 30 October', hint: 'Form 11 and Form 8', icon: 'form' },
+      { label: 'Fixed fee', value: 'Per year', hint: 'Government fees at actuals', icon: 'rupee' },
+    ],
+    approvalNote: 'Every form is shared with you for review before it is filed.',
+    dateAdded: '2026-12-17',
   },
 ]
 
@@ -795,7 +840,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'pvt-ltd-incorporation', category: 'registrations', name: 'Private Limited Company Incorporation', whoFor: 'Startups and businesses that will raise funds or issue ESOPs', shortDesc: 'SPICe+ incorporation with 2 DSCs, DIN, PAN, TAN, MOA/AOA. Government fees at actuals.',
-    longDesc: 'Name reservation, SPICe+ filing, MOA and AOA drafting, DIN for two directors, PAN, TAN, EPFO and ESIC registration, and a post-incorporation compliance calendar. Government fees and stamp duty are charged at actuals with receipts.', unit: 'one_time', mrp: 7999, price: 6999, popular: true,
+    longDesc: 'Name reservation, SPICe+ filing, MOA and AOA drafting, DIN for two directors, PAN, TAN, EPFO and ESIC registration, and a post-incorporation compliance calendar. Government fees and stamp duty are charged at actuals with receipts.', unit: 'one_time', mrp: 7999, price: 6999, popular: true, priceNote: 'Includes 2 DSCs, 2 DINs, PAN and TAN. Government fees and stamp duty extra, at actuals.',
     includes: ['Name reservation (RUN / SPICe+ Part A)', 'MOA and AOA drafting', '2 DSCs and 2 DINs', 'PAN, TAN, EPFO, ESIC', 'Bank account opening support', 'First-year compliance calendar'], documents: ['PAN and Aadhaar of directors', 'Address proof of directors', 'Registered office proof and NOC', 'Photographs'], turnaroundDays: '7 to 12 business days', faqs: [], keywords: ['pvt ltd registration cost', 'private limited company registration'], relatedGuides: ['llp-vs-pvt-ltd', 'startup-compliance-calendar'], relatedCalculators: [],
   },
   {
@@ -1114,6 +1159,92 @@ export const SERVICES: Service[] = [
     relatedGuides: ['working-capital-assessment', 'cma-report-bank-loan'], relatedCalculators: ['emi'],
     dateAdded: '2026-11-16',
   },
+  // ROC annual compliance. Signing rights matter here too: MGT-7 for a
+  // company that is not small and has no company secretary must be signed by
+  // a practising CS, and the statutory audit only by a CA.
+  {
+    slug: 'roc-company-annual', category: 'roc', name: 'Annual ROC Compliance for Private Limited and OPC', whoFor: 'Private limited companies and OPCs, including those with little or no business',
+    shortDesc: 'Board and AGM papers, AOC-4, MGT-7 or MGT-7A, ADT-1, DPT-3 and MSME-1 filed for the year, at one fixed annual fee.',
+    longDesc: 'A company files with the Registrar every year whether or not it traded. We keep the minimum of four board meetings and the AGM documented, prepare the AGM notice and minutes, and file AOC-4 with the audited financial statements within 30 days of the AGM and MGT-7 or MGT-7A within 60 days. ADT-1 is filed when the auditor is appointed or reappointed, DPT-3 by 30 June and MSME-1 every half year where it applies. Our CMA certifies AOC-4 where certification is required.',
+    unit: 'year', mrp: 14999, price: 9999, priceFrom: true, priceNote: 'Small companies and OPCs. Larger companies quoted after review. Government fees and the statutory audit are extra.',
+    includes: ['Board meeting notices, resolutions and minutes', 'AGM notice, directors report and minutes', 'AOC-4 with certification where required', 'MGT-7 or MGT-7A annual return', 'ADT-1, DPT-3 and MSME-1 where applicable', 'DIR-3 KYC for directors when due', 'Compliance calendar for the year'],
+    documents: ['Certificate of incorporation, MOA and AOA', 'Audited financial statements and auditor report', 'Shareholding and list of directors', 'Details of loans and deposits taken', 'List of dues to MSME suppliers', 'Last year\'s ROC filings'],
+    turnaroundDays: 'Each form before its due date',
+    faqs: [
+      { q: 'Which companies can file MGT-7A instead of MGT-7?', a: 'One person companies and small companies. Since 1 December 2025 a small company is one with paid-up capital up to ₹10 crore and turnover up to ₹100 crore; it must be within both limits.' },
+      { q: 'My company did no business this year. Do I still file?', a: 'Yes. A company with no transactions still holds an AGM, gets its accounts audited and files AOC-4 and MGT-7 or MGT-7A. If it will stay inactive, applying for dormant status or closure can reduce the yearly cost, and we can advise on both.' },
+      { q: 'We have missed filings from earlier years. Can you file them?', a: 'Yes. We work out the late fee already due on each form, file the oldest years first and tell you the total before we start. The late fee keeps growing at ₹100 a day per form, so it pays to start early.' },
+    ],
+    keywords: ['roc annual filing private limited', 'aoc-4 filing', 'mgt-7 filing', 'mgt-7a small company', 'annual compliance package for company', 'roc compliance cost'],
+    relatedGuides: ['llp-vs-pvt-ltd'], relatedCalculators: [],
+    details: [
+      { heading: 'Filing calendar for a company', text: 'Four board meetings a year with no more than 120 days between two (two meetings for small companies and OPCs). AGM by 30 September. AOC-4 within 30 days and MGT-7 or MGT-7A within 60 days of the AGM. ADT-1 within 15 days of appointing the auditor, who is appointed for five years at a time. DPT-3 by 30 June. MSME-1 by 30 April and 31 October where dues to micro or small suppliers are over 45 days old.' },
+      { heading: 'Who signs what', text: 'Directors sign the forms. AOC-4 is certified by a Chartered Accountant, Company Secretary or Cost Accountant in practice unless the company is small or an OPC, and our CMA certifies it. A company that is not small and has no company secretary needs a practising Company Secretary to sign MGT-7, and companies with paid-up capital of ₹10 crore or more, or turnover of ₹50 crore or more, also need an MGT-8 certificate from one. We arrange that and quote it separately.' },
+    ],
+    dateAdded: '2026-12-17',
+  },
+  {
+    slug: 'roc-llp-annual', category: 'roc', name: 'Annual LLP Compliance: Form 8 and Form 11', whoFor: 'Limited liability partnerships, including those with no business in the year',
+    shortDesc: 'Form 11 annual return by 30 May and Form 8 statement of account and solvency by 30 October, filed at one fixed annual fee.',
+    longDesc: 'Every LLP files two returns with the Registrar each year, even with no business. Form 11, the annual return with partner and contribution details, is due by 30 May. Form 8, the statement of account and solvency, is due by 30 October. We prepare both from your accounts, get them signed by the designated partners and file them, along with DIR-3 KYC for designated partners when it falls due.',
+    unit: 'year', mrp: 6999, price: 4999, priceNote: 'Government fees and any audit are extra.',
+    includes: ['Form 11 annual return', 'Form 8 statement of account and solvency', 'Partner and contribution changes reviewed', 'DIR-3 KYC for designated partners when due', 'Compliance calendar for the year'],
+    documents: ['LLP agreement and any amendments', 'Financial statements for the year', 'Partner contribution details', 'Last year\'s Form 8 and Form 11'],
+    turnaroundDays: 'Each form before its due date',
+    faqs: [
+      { q: 'What is the late fee for LLP forms?', a: 'Since 1 April 2022 the additional fee is a multiple of the normal filing fee that rises with the delay, up to 15 times for small LLPs and 30 times for others, with a further daily amount once the delay passes 360 days.' },
+      { q: 'Does an LLP need an audit?', a: 'The LLP Rules exempt an LLP whose turnover does not exceed ₹40 lakh, or whose contribution does not exceed ₹25 lakh, in the year. We check your figures against the rule and confirm whether an audit is needed before Form 8 is prepared.' },
+    ],
+    keywords: ['llp annual filing', 'form 8 llp', 'form 11 llp', 'llp compliance cost', 'llp roc filing'],
+    relatedGuides: ['llp-vs-pvt-ltd'], relatedCalculators: [],
+    details: [
+      { heading: 'When a Company Secretary must certify Form 11', text: 'Form 11 is certified by a practising Company Secretary where partner contribution exceeds ₹50 lakh or turnover exceeds ₹5 crore. Below that, a designated partner certifies it. We arrange the certificate where it is needed.' },
+    ],
+    dateAdded: '2026-12-17',
+  },
+  {
+    slug: 'drug-licence', category: 'registrations', name: 'Drug Licence for Retail and Wholesale (Chemist Shop)', whoFor: 'Pharmacies, medical stores and drug distributors in Chandigarh, Punjab and Haryana',
+    shortDesc: 'Retail or wholesale drug licence application on Form 19, with documents, site plan and inspection readiness.',
+    longDesc: 'A chemist shop needs a retail drug licence, and a distributor a wholesale one, from the state drugs control department before selling any medicine. We check your premises and staff against the rules, prepare the Form 19 application with the site plan, ownership or rent proof and qualification documents, file it online, and get you ready for the drug inspector\'s visit. We follow up until the licence is issued.',
+    unit: 'one_time', mrp: 9999, price: 7999, priceFrom: true, priceNote: 'Retail or wholesale. Both together ₹12,999. Government fee extra, ₹1,500 per licence form.',
+    includes: ['Eligibility check of premises and staff', 'Form 19 application for the licences you need', 'Site plan and document set', 'Online filing and fee payment support', 'Inspection checklist and follow-up until issue'],
+    documents: ['Proof of ownership or rent agreement for the premises', 'Site plan of the premises', 'Constitution of the firm (partnership deed, incorporation certificate)', 'Registered pharmacist\'s certificate and consent, for retail', 'Competent person\'s qualification and experience proof, for wholesale', 'Purchase bill for refrigerator, if storing cold-chain drugs'],
+    turnaroundDays: 'Application in 5 to 7 business days; issue depends on the inspection',
+    faqs: [
+      { q: 'What is the government fee for a drug licence?', a: '₹1,500 for each licence form. A retail pharmacy usually needs Form 20 and Form 21, so ₹3,000; a wholesaler needs Form 20B and 21B, also ₹3,000; both together come to ₹6,000. Fees are set by the rules and paid to the state drugs control department.' },
+      { q: 'Does a drug licence need renewal?', a: 'No renewal, but a retention fee equal to the licence fee must be paid before the end of every five years. Paying late costs 2% of the fee for each month, and after six months the licence is treated as cancelled.' },
+      { q: 'Who pays the pharmacist or competent person?', a: 'You do. A retail licence requires a registered pharmacist and a wholesale licence a competent person employed by your business. Our fee covers the application, not their salary.' },
+      { q: 'How long does it take?', a: 'There is no fixed time in the rules. It depends on the department\'s inspection schedule, and Punjab has reported longer processing on the online system in 2026. We file a complete application so that it is not sent back.' },
+    ],
+    keywords: ['drug licence', 'drug license for medical store', 'retail drug licence', 'wholesale drug licence', 'drug licence chandigarh', 'drug licence punjab', 'chemist shop licence'],
+    relatedGuides: [], relatedCalculators: [],
+    details: [
+      { heading: 'Who and what the rules require', text: 'Premises of at least 10 square metres for a retail or a wholesale licence, and 15 square metres for both together, with proper storage for medicines. A retail pharmacy must dispense under the supervision of a registered pharmacist. A wholesaler needs a competent person: a registered pharmacist, a graduate with one year of experience in dealing in drugs, or a matriculate with four years. A change that would require a science graduate or pharmacist has been recommended but not yet notified.' },
+      { heading: 'Which licence forms you need', text: 'One application on Form 19 covers sale licences. Retail licences are Form 20, and Form 21 for drugs in Schedule C and C(1); wholesale licences are Form 20B and 21B. Schedule X narcotic and psychotropic drugs need a separate application on Form 19C.' },
+    ],
+    dateAdded: '2026-12-17',
+  },
+  {
+    slug: 'trademark-registration', category: 'registrations', name: 'Trademark Registration', whoFor: 'Businesses, startups and professionals protecting a brand name or logo',
+    shortDesc: 'Trademark search, class selection and the TM-A application prepared for your brand, with follow-up through examination.',
+    longDesc: 'We search the trademark register for similar marks, pick the right classes for what you sell, and prepare the TM-A application with the user affidavit and logo. The application is filed by you as the owner or by our empanelled advocate or registered trade marks agent, because the law lets only those people act for an applicant. Once filed you can use the TM symbol; the ® symbol may be used only after registration.',
+    unit: 'one_time', mrp: 4999, price: 2999, priceNote: 'Per class. Government fee extra: ₹4,500 a class for individuals, startups and small enterprises, ₹9,000 for others.',
+    includes: ['Search for similar marks', 'Class selection for your goods or services', 'TM-A application and user affidavit', 'Filing and application number', 'Tracking until the examination report'],
+    documents: ['Brand name and logo', 'Applicant PAN and address proof', 'Udyam or DPIIT certificate for the lower fee', 'Date from which the mark has been used, with proof', 'Description of goods or services'],
+    turnaroundDays: '2 to 3 business days to file',
+    faqs: [
+      { q: 'What is the government fee for a trademark?', a: '₹4,500 a class for e-filing by individuals, startups and small enterprises, and ₹9,000 a class for everyone else. Physical filing costs more.' },
+      { q: 'How long does registration take?', a: 'An application with no objection or opposition usually takes from about six months to two years. The TM symbol can be used from the day of filing.' },
+      { q: 'Is the reply to an examination report included?', a: 'Not in this fee. If the examiner objects, we tell you what the objection means and quote the reply and any hearing before work begins.' },
+    ],
+    keywords: ['trademark registration', 'trademark registration fees', 'trademark registration in chandigarh', 'brand name registration', 'tm application filing'],
+    relatedGuides: [], relatedCalculators: [],
+    details: [
+      { heading: 'From application to certificate', text: 'After filing, the Trade Marks Registry examines the application and issues an examination report. If it raises an objection, a reply is filed and a hearing may follow. Accepted marks are published in the Trade Marks Journal, where anyone may oppose them within four months. With no opposition, the mark is registered and stays valid for ten years, renewable every ten years.' },
+      { heading: 'Who can file for you', text: 'Section 145 of the Trade Marks Act allows only an advocate, a registered trade marks agent or your own regular employee to act on your behalf. You can always file as the owner. We prepare the application and the filing is made by you or by our empanelled advocate or registered trade marks agent, named on your order.' },
+    ],
+    dateAdded: '2026-12-17',
+  },
 ]
 
 export const CONSULTATIONS = [
@@ -1141,6 +1272,7 @@ export const CATEGORY_PATH: Record<ServiceCategoryId, string> = {
   audit: '/services/audit',
   accounting: '/services/accounting',
   loans: '/services/loans',
+  roc: '/services/roc',
 }
 export function servicePath(s: Pick<Service, 'category' | 'slug'>) {
   return `${CATEGORY_PATH[s.category]}/${s.slug}`

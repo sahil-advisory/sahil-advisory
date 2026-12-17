@@ -46,6 +46,7 @@ const CATEGORY_CARDS = [
   { id: 'audit', name: 'Audit and assurance', sub: 'Signed by the right professional', items: ['Tax audit under 44AB, signed by a CA', 'Statutory audit under the Companies Act', 'Cost audit under section 148, signed by our CMA', 'Internal and stock audit'], cta: 'View audit services' },
   { id: 'notices', name: 'Tax notices', sub: 'For replies, assessments and appeals', items: ['143(1) intimation and 139(9) defective', '142(1), 143(2) scrutiny submissions', '148 / 148A reassessment', 'GST ASMT-10, DRC-01 and TDS defaults'], cta: 'Resolve a notice' },
   { id: 'accounting', name: 'Accounting and bookkeeping', sub: 'For books closed every month', items: ['Monthly bookkeeping from ₹2,999', 'Cleanup and catch-up of old books', 'Payroll with PF, ESI and TDS', 'Global accounting for overseas firms'], cta: 'View accounting plans' },
+  { id: 'roc', name: 'ROC compliance', sub: 'For companies and LLPs', items: ['AOC-4 and MGT-7 or MGT-7A', 'Board and AGM papers', 'LLP Form 8 and Form 11', 'Missed filings brought up to date'], cta: 'View ROC plans' },
   { id: 'loans', name: 'Business loans', sub: 'Fund-based and non-fund-based', items: ['Cash credit, overdraft and WCDL', 'Term loans with project report', 'Bank guarantee and LC limits', 'Mudra and CGTMSE collateral-free loans'], cta: 'View loan services' },
 ] as const
 

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Star, Calculator as CalcIcon, BookOpen, Clock, Check, FileText, ReceiptIndianRupee, Percent, Building2, ClipboardCheck, ScrollText, BookOpenCheck, Landmark, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Star, Calculator as CalcIcon, BookOpen, Clock, Check, FileText, ReceiptIndianRupee, Percent, Building2, ClipboardCheck, ScrollText, BookOpenCheck, Landmark, Briefcase, type LucideIcon } from 'lucide-react'
 import { Badge, PriceTag } from './ui'
 import { servicePath, unitSuffix, servicesIn, CATEGORY_PATH, type Service, type ServiceCategoryId } from '@/app/lib/services'
 import { formatINR } from '@/app/lib/format'
@@ -82,6 +82,7 @@ const CATEGORY_ICON: Record<ServiceCategoryId, LucideIcon> = {
   notices: ScrollText,
   accounting: BookOpenCheck,
   loans: Landmark,
+  roc: Briefcase,
 }
 
 // Whole card is the link. Starting price and plan count come from the
